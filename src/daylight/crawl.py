@@ -27,10 +27,22 @@ from .sellers import normalise_seller, sellers_urls
 UA = "Mozilla/5.0 (compatible; DaylightAdsTxtResearch/0.1; open-source ads.txt research crawler)"
 
 
-def _get(url: str, timeout: float, max_bytes: int) -> tuple[str, bytes]:
+def _get(url: str, timeout: float, max_bytes: int, deadline: float | None = None) -> tuple[str, bytes]:
+    """`timeout` bounds each socket operation; `deadline` bounds the whole fetch, because a server that
+    trickles bytes never trips a per-read timeout. Reads in chunks and gives up once the deadline passes."""
+    deadline = deadline or timeout * 3
+    t_end = time.monotonic() + deadline
     req = urllib.request.Request(url, headers={"User-Agent": UA, "Accept": "text/plain, application/json, */*"})
     with urllib.request.urlopen(req, timeout=timeout) as r:
-        return r.geturl(), r.read(max_bytes + 1)
+        buf = bytearray()
+        while len(buf) <= max_bytes:
+            chunk = r.read(65536)
+            if not chunk:
+                break
+            buf += chunk
+            if time.monotonic() > t_end:
+                raise TimeoutError(f"{url}: exceeded {deadline:.0f}s total")
+        return r.geturl(), bytes(buf[: max_bytes + 1])
 
 
 def _decode(b: bytes) -> str:
@@ -83,7 +95,7 @@ def fetch_sellers(system: str, cache_dir: str) -> dict | None:
     result = None
     for url in sellers_urls(system):
         try:
-            final, b = _get(url, 120, 600_000_000)
+            final, b = _get(url, 120, 600_000_000, deadline=900)
             doc = json.loads(_decode(b))
             if isinstance(doc, dict) and isinstance(doc.get("sellers"), list):
                 result = {"final_url": final, "sha256": hashlib.sha256(b).hexdigest(), "doc": doc}
@@ -117,8 +129,9 @@ def crawl(out_root: str, cache_dir: str, list_id: str, top_n: int, max_systems: 
         rank, d = item
         return rank, d, fetch_adstxt(d, "ads", cache_dir), fetch_adstxt(d, "app-ads", cache_dir)
 
-    with cf.ThreadPoolExecutor(workers) as ex:
-        for i, (rank, d, ads, app) in enumerate(ex.map(one, domains), 1):
+    with cf.ThreadPoolExecutor(workers) as ex:  # as_completed: one slow host can't stall the progress log
+        for i, fut in enumerate(cf.as_completed([ex.submit(one, x) for x in domains]), 1):
+            rank, d, ads, app = fut.result()
             if ads or app:
                 pubs[d] = {"rank": rank, "ads": ads, "app-ads": app}
             if i % 1000 == 0:

@@ -1,0 +1,14 @@
+{
+  "snapshot_date": "2026-12-08",
+  "tranco_list_id": "648YX",
+  "tranco_top_n": 12000,
+  "tranco_citation": "https://tranco-list.eu/list/648YX",
+  "user_agent": "Mozilla/5.0 (compatible; DaylightAdsTxtResearch/0.1; open-source ads.txt research crawler)",
+  "counts": {
+    "publishers": 2516,
+    "declarations": 2559184,
+    "sellers": 89737,
+    "systems": 120
+  },
+  "crawl_seconds": 351
+}

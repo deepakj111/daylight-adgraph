@@ -10,7 +10,7 @@ for INTERMEDIARY / BOTH sellers (businesses that resell inventory). Contact fiel
 """
 from __future__ import annotations
 
-from .adstxt import norm_domain
+from .adstxt import norm_domain, scrub_emails
 
 SELLER_TYPES = {"PUBLISHER", "INTERMEDIARY", "BOTH"}
 
@@ -32,12 +32,12 @@ def normalise_seller(system: str, raw: dict) -> dict | None:
     st = str(raw.get("seller_type", "")).strip().upper()
     out = {
         "system": system,
-        "seller_id": str(sid).strip(),
+        "seller_id": scrub_emails(str(sid).strip()),  # same scrub as ads.txt, so IDs still match
         "seller_type": st if st in SELLER_TYPES else "INVALID",
         "domain": norm_domain(raw.get("domain")),
         "is_confidential": raw.get("is_confidential") in (1, True, "1", "true"),
         "is_passthrough": raw.get("is_passthrough") in (1, True, "1", "true"),
     }
     if st in ("INTERMEDIARY", "BOTH"):
-        out["name"] = str(raw.get("name", "") or "")[:200]
+        out["name"] = scrub_emails(str(raw.get("name", "") or ""))[:200]
     return out

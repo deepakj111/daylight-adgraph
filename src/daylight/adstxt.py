@@ -8,15 +8,26 @@ dropped at parse time and never stored.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 
 RELATIONSHIPS = {"DIRECT", "RESELLER"}
 KEPT_VARIABLES = {"OWNERDOMAIN", "MANAGERDOMAIN", "SUBDOMAIN", "INVENTORYPARTNERDOMAIN"}
+_EMAIL = re.compile(r"[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,})")
+
+
+def scrub_emails(value: str) -> str:
+    """Privacy: free-text fields (seller IDs, names) sometimes contain someone's email address.
+    Keep the domain (a business identifier) and drop the personal part: a.person@corp.com -> [redacted]@corp.com."""
+    return _EMAIL.sub(r"[redacted]@\1", value) if value and "@" in value else value
 
 
 def norm_domain(value: str | None) -> str:
-    """Lower-case a domain and strip scheme, path, port and a leading 'www.'."""
+    """Lower-case a domain and strip scheme, path, port and a leading 'www.'.
+    An email address given where a domain belongs is reduced to its domain part."""
     s = (value or "").strip().lower()
+    if "@" in s:
+        s = s.rsplit("@", 1)[1]
     for prefix in ("https://", "http://"):
         if s.startswith(prefix):
             s = s[len(prefix):]
@@ -76,9 +87,9 @@ def parse(text: str) -> AdsTxt:
         if len(parts) < 3:
             out.invalid_lines += 1
             continue
-        ad_system, seller_id, rel = norm_domain(parts[0]), parts[1].strip().strip('"'), parts[2].strip().upper()
+        ad_system, seller_id, rel = norm_domain(parts[0]), scrub_emails(parts[1].strip().strip('"')), parts[2].strip().upper()
         if not ad_system or "." not in ad_system or not seller_id or rel not in RELATIONSHIPS:
             out.invalid_lines += 1
             continue
-        out.records.append(Record(ad_system, seller_id, rel, parts[3].strip() if len(parts) > 3 else ""))
+        out.records.append(Record(ad_system, seller_id, rel, scrub_emails(parts[3].strip()) if len(parts) > 3 else ""))
     return out

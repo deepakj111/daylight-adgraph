@@ -16,3 +16,6 @@ data/crawl.log
 # Never commit secrets
 .env
 *.key
+
+# Private working notes (beginner guide etc.)
+notes/
