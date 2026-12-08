@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+
+# Crawl working files (the committed, normalized snapshot lives in data/snapshot/)
+data/cache/
+data/build/
+data/crawl.log
+*.rl.tmp
+
+# Never commit secrets
+.env
+*.key
