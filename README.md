@@ -70,7 +70,7 @@ The pattern is anchored at the site and walks backwards; walking forwards from t
 
 ## Setup and run
 
-Requires Python 3.10+. **No API key is needed for anything below.**
+Requires Python 3.10+ (on Debian/Ubuntu also `python3-venv`) and about 2 GB of free RAM: Relate loads the whole graph into memory when it opens the store, which takes 5–10 s per command on a laptop (longer if the machine is swapping). Per-site queries then answer in well under a second; whole-graph roll-ups (`stats`, `top-causes`) take 10–20 s. The MCP server opens the store once, so only its first call pays the load time. **No API key is needed for anything below.**
 
 ```bash
 git clone https://github.com/deepakj111/daylight-adgraph && cd daylight-adgraph
