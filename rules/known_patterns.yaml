@@ -1,0 +1,54 @@
+# Known programmatic supply-chain patterns.
+#
+# Each rule cites a primary source that was fetched and read on 2026-12-08 (quotes below are verbatim).
+# A rule only changes a line's class when the source documents the mechanism. When a source merely
+# gives context, the rule is an annotation: the line keeps its class and gains `d.pattern`.
+
+version: 2
+
+patterns:
+  - id: google_open_bidding
+    label: "Google Open Bidding seat at a third-party exchange"
+    applies_to_class: vendor_declared_direct   # reclassified to known_pattern
+    effect: reclassify
+    citations:
+      - url: "https://support.google.com/admanager/answer/10368261"
+        quote: "Publishers who use Open Bidding to work with third-party exchanges have two nodes in the schain object"
+      - url: "https://support.google.com/admanager/answer/7128453"
+        quote: "invite third-party SSPs (supply-side platforms) to compete for your inventory in a single auction in real time"
+    description: >
+      In Open Bidding, Google sits between the publisher and the third-party exchange, so the
+      exchange's seat is paid to google.com and listed as INTERMEDIARY. Google documents this
+      structure. Google does not state whether publishers should label these lines DIRECT or
+      RESELLER, so Daylight reports them separately as a documented pattern, not as clean.
+    match:
+      paid_domain: "google.com"
+      seller_types: ["INTERMEDIARY", "BOTH"]
+      seller_name_substrings: ["OB", "EB", "Google"]
+      seller_id_suffixes: ["-eb", "-OB"]
+
+  - id: google_not_listed
+    label: "Google seller ID not in Google's sellers.json"
+    applies_to_class: id_missing
+    effect: annotate                            # class stays id_missing
+    citations:
+      - url: "https://support.google.com/admanager/answer/9761171"
+        quote: "Some publishers may not be listed in sellers.json."
+      - url: "https://support.google.com/authorizedbuyers/answer/9895942"
+        quote: "AdMob and AdSense publishers are also included."
+    description: >
+      Google says some publishers may not be listed, but also that AdSense, AdMob and Ad Manager
+      publishers are included and that confidential sellers stay listed (name and domain omitted).
+      The omission is therefore not explained by a documented rule: these lines stay id_missing,
+      annotated so they can be reported separately from other exchanges.
+    match:
+      system: "google.com"
+      listed: false
+      seller_id_prefix: "pub-"
+
+# Exchanges whose sellers.json is served from another host. Accepted only where the publisher-declared
+# IDs measurably overlap the served file's IDs (snapshot 2026-12-08, share of distinct declared IDs found):
+#   sovrn.com -> lijit.com 87%, telaria.com -> tremorhub.com 73%, smartadserver.com -> sascdn.com 70%,
+#   xandr.com -> adnxs.com 62%, groupm.com -> wppmedia.com 98%, wurl.com -> S3 mirror 93%.
+# Rejected for lack of overlap: criteo.com -> themediagrid.com 0.9%, emxdgt.com -> ssp.cadent.com 14%.
+# The allow-list itself lives in src/daylight/sellers.py (REDIRECT_ALLOWLIST).

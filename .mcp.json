@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "daylight": {
+      "command": ".venv/bin/daylight",
+      "args": ["serve-mcp", "--db", "data/daylight.rl"]
+    }
+  }
+}

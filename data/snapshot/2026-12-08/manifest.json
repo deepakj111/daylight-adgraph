@@ -7,8 +7,10 @@
   "counts": {
     "publishers": 2516,
     "declarations": 2559184,
-    "sellers": 89737,
-    "systems": 120
+    "sellers": 86300,
+    "systems": 120,
+    "systems_available": 104,
+    "systems_unavailable": 16
   },
-  "crawl_seconds": 351
+  "crawl_seconds": 166
 }

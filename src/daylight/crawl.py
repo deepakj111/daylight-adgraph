@@ -22,7 +22,7 @@ import time
 import urllib.request
 
 from . import adstxt
-from .sellers import normalise_seller, sellers_urls
+from .sellers import normalise_seller, sellers_urls, validate_sellers_url
 
 UA = "Mozilla/5.0 (compatible; DaylightAdsTxtResearch/0.1; open-source ads.txt research crawler)"
 
@@ -86,27 +86,36 @@ def fetch_adstxt(domain: str, kind: str, cache_dir: str) -> dict | None:
     return result
 
 
-def fetch_sellers(system: str, cache_dir: str) -> dict | None:
+def fetch_sellers(system: str, cache_dir: str) -> dict:
     cpath = os.path.join(cache_dir, "sellers", system + ".json.gz")
     if os.path.exists(cpath):
         with gzip.open(cpath, "rt") as f:
             cached = json.load(f)
-        return cached or None
+        if cached:
+            return cached
     result = None
+    last_reason = "unavailable"
     for url in sellers_urls(system):
         try:
-            final, b = _get(url, 120, 600_000_000, deadline=900)
-            doc = json.loads(_decode(b))
+            final, b = _get(url, 30, 600_000_000, deadline=900)
+            text = _decode(b)
+            if adstxt.looks_like_html(text):
+                last_reason = "html_or_bot_challenge"
+                continue
+            doc = json.loads(text)
             if isinstance(doc, dict) and isinstance(doc.get("sellers"), list):
                 result = {"final_url": final, "sha256": hashlib.sha256(b).hexdigest(), "doc": doc}
                 break
-        except Exception:
+            last_reason = "invalid_sellers_json"
+        except Exception as e:
+            last_reason = f"{type(e).__name__}:{str(e)[:80]}"
             continue
     if result:  # never cache a failure: sellers.json outages are usually transient, so retry on the next run
         os.makedirs(os.path.dirname(cpath), exist_ok=True)
         with gzip.open(cpath, "wt") as f:
             json.dump(result, f)
-    return result
+        return result
+    return {"error": last_reason}
 
 
 def _write_jsonl_gz(path: str, rows) -> int:
@@ -170,8 +179,17 @@ def crawl(out_root: str, cache_dir: str, list_id: str, top_n: int, max_systems: 
     def load(batch):
         with cf.ThreadPoolExecutor(12) as ex:
             for s, res in zip(batch, ex.map(lambda s: fetch_sellers(s, cache_dir), batch)):
-                systems[s] = res or {}
-                status = f"{len(res['doc']['sellers'])} sellers" if res else "unavailable"
+                if "doc" in res:
+                    ok, redir_reason = validate_sellers_url(s, res.get("final_url"))
+                    if ok:
+                        systems[s] = res
+                        status = f"{len(res['doc']['sellers'])} sellers"
+                    else:
+                        systems[s] = {"error": redir_reason, "final_url": res.get("final_url")}
+                        status = f"rejected ({redir_reason})"
+                else:
+                    systems[s] = res
+                    status = f"unavailable ({res.get('error', 'unknown')})"
                 print(f"[sellers] {s:32s} refs={system_lines[s]:6d}  {status}")
 
     load(wanted)
@@ -191,8 +209,12 @@ def crawl(out_root: str, cache_dir: str, list_id: str, top_n: int, max_systems: 
     crawled = set(pubs)
     seller_rows, system_rows, by_hash = [], [], collections.defaultdict(list)
     for s, res in sorted(systems.items()):
-        if not res:
-            system_rows.append({"system": s, "available": False, "references": system_lines[s]})
+        if "doc" not in res:
+            row = {"system": s, "available": False, "references": system_lines[s],
+                   "unavailable_reason": res.get("error", "unavailable")}
+            if res.get("final_url"):
+                row["final_url"] = res["final_url"]
+            system_rows.append(row)
             continue
         doc = res["doc"]
         by_hash[res["sha256"]].append(s)
@@ -220,6 +242,8 @@ def crawl(out_root: str, cache_dir: str, list_id: str, top_n: int, max_systems: 
         "declarations": _write_jsonl_gz(os.path.join(out, "declarations.jsonl.gz"), declarations),
         "sellers": _write_jsonl_gz(os.path.join(out, "sellers.jsonl.gz"), seller_rows),
         "systems": _write_jsonl_gz(os.path.join(out, "systems.jsonl.gz"), system_rows),
+        "systems_available": sum(1 for r in system_rows if r.get("available")),
+        "systems_unavailable": sum(1 for r in system_rows if not r.get("available")),
     }
     manifest = {"snapshot_date": day, "tranco_list_id": list_id, "tranco_top_n": top_n,
                 "tranco_citation": f"https://tranco-list.eu/list/{list_id}", "user_agent": UA,

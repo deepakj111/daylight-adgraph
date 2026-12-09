@@ -1,0 +1,4024 @@
+[
+  {
+    "id": 1,
+    "site": "fool.com",
+    "file": "ads",
+    "system": "pubmatic.com",
+    "seller_id": "157235",
+    "raw_ads_txt": {
+      "final_url": "https://a.pub.network/fool-com/ads.txt",
+      "raw_lines": [
+        "pubmatic.com, 157235, DIRECT, 5d62403b186f2ace"
+      ],
+      "owners": [
+        "OWNERDOMAIN=fool.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=freestar.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.pubmatic.com/sellers/data/sellers.json",
+      "matches": [
+        {
+          "seller_id": "157235",
+          "name": "Freestar LLC (via EB)",
+          "domain": "google.com",
+          "seller_type": "INTERMEDIARY"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "known_pattern",
+    "predicted_pattern": "google_open_bidding"
+  },
+  {
+    "id": 2,
+    "site": "sport.es",
+    "file": "app-ads",
+    "system": "taboola.com",
+    "seller_id": "2130581",
+    "raw_ads_txt": {
+      "final_url": "https://www.sport.es/app-ads.txt",
+      "raw_lines": [
+        "taboola.com,2130581,DIRECT,c228e6794e811952"
+      ],
+      "owners": [
+        "OWNERDOMAIN=prensaiberica.es"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.taboola.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "2130581",
+          "domain": "epi.es",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 3,
+    "site": "delfi.ee",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-5376859415244333",
+    "raw_ads_txt": {
+      "final_url": "https://wb.setupad.com/api/getAdsTXT/3217/selfserve/8464",
+      "raw_lines": [
+        "google.com, pub-5376859415244333, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=delfi.ee",
+        "OWNERDOMAIN=delfi.ee"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=digitalmatter.ai",
+        "MANAGERDOMAIN=setupad.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": [
+        {
+          "seller_id": "pub-5376859415244333",
+          "seller_type": "PUBLISHER",
+          "domain": "delfi.ee"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 4,
+    "site": "discovermagazine.com",
+    "file": "ads",
+    "system": "indexexchange.com",
+    "seller_id": "193336",
+    "raw_ads_txt": {
+      "final_url": "https://www.discovermagazine.com/ads.txt",
+      "raw_lines": [
+        "indexexchange.com, 193336, DIRECT, 50b1c356f2c5c8fc"
+      ],
+      "owners": [
+        "ownerdomain=discovermagazine.com"
+      ],
+      "managers": [
+        "managerdomain=playwire.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.indexexchange.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "193336",
+          "name": "Playwire, LLC",
+          "domain": "playwire.com",
+          "seller_type": "Both"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 5,
+    "site": "chinatimes.com",
+    "file": "ads",
+    "system": "lijit.com",
+    "seller_id": "244287-eb",
+    "raw_ads_txt": {
+      "final_url": "https://www.chinatimes.com/ads.txt",
+      "raw_lines": [
+        "lijit.com, 244287-eb, DIRECT, fafdf38b16bf6b2b #Geniee_Anymind"
+      ],
+      "owners": [
+        "OWNERDOMAIN=www.chinatimes.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://lijit.com/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 6,
+    "site": "kompas.com",
+    "file": "ads",
+    "system": "videoffy.com",
+    "seller_id": "vid00244",
+    "raw_ads_txt": {
+      "final_url": "https://kompas.com/ads.txt",
+      "raw_lines": [
+        "videoffy.com,vid00244,DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=kgmedia.id",
+        "OWNERDOMAIN=kompas.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=adpushup.com",
+        "MANAGERDOMAIN=anymanager.io",
+        "managerdomain=pixfuture.com",
+        "managerdomain=pixfuture.com",
+        "MANAGERDOMAIN=clickio.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 7,
+    "site": "dziennik.pl",
+    "file": "ads",
+    "system": "amxrtb.com",
+    "seller_id": "105199536",
+    "raw_ads_txt": {
+      "final_url": "https://www.dziennik.pl/ads.txt",
+      "raw_lines": [
+        "amxrtb.com, 105199536, DIRECT"
+      ],
+      "owners": [],
+      "managers": [
+        "MANAGERDOMAIN=yieldbird.com",
+        "MANAGERDOMAIN=tri-table.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://amxrtb.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "105199536",
+          "domain": "spolecznosci.pl",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 8,
+    "site": "iol.pt",
+    "file": "app-ads",
+    "system": "lkqd.net",
+    "seller_id": "758",
+    "raw_ads_txt": {
+      "final_url": "https://www.iol.pt/ads.txt",
+      "raw_lines": [
+        "lkqd.net, 758, DIRECT, 59c49fa9598a0117",
+        "lkqd.net, 758, DIRECT, 59c49fa9598a0117"
+      ],
+      "owners": [
+        "OWNERDOMAIN=mediacapital.pt"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://lkqd.net/sellers.json",
+      "matches": [
+        {
+          "seller_id": "758",
+          "seller_type": "PUBLISHER",
+          "domain": "valueimpression.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 9,
+    "site": "demonicscans.org",
+    "file": "ads",
+    "system": "smartyads.com",
+    "seller_id": "20049",
+    "raw_ads_txt": {
+      "final_url": "https://demonicscans.org/ads.txt",
+      "raw_lines": [
+        "smartyads.com, 20049, DIRECT, fd2bde0ff2e62c5d"
+      ],
+      "owners": [
+        "OWNERDOMAIN=colonist.io",
+        "ownerdomain=demonicscans.org"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=pubfuture.com",
+        "MANAGERDOMAIN=waardex.com, US",
+        "managerdomain=luponmedia.com",
+        "MANAGERDOMAIN=pubrev.io"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://smartyads.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "20049",
+          "domain": "pubfuture.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 10,
+    "site": "vulture.com",
+    "file": "ads",
+    "system": "rubiconproject.com",
+    "seller_id": "18288",
+    "raw_ads_txt": {
+      "final_url": "https://www.vulture.com/ads.txt",
+      "raw_lines": [
+        "rubiconproject.com, 18288, DIRECT, 0bfd66d529a55807"
+      ],
+      "owners": [
+        "ownerdomain=voxmedia.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://rubiconproject.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "18288",
+          "domain": "voxmedia.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 11,
+    "site": "cars24.com",
+    "file": "ads",
+    "system": "amxrtb.com",
+    "seller_id": "105199388",
+    "raw_ads_txt": {
+      "final_url": "https://www.cars24.com/ads.txt",
+      "raw_lines": [
+        "amxrtb.com, 105199388, DIRECT"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://amxrtb.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "105199388",
+          "name": "Insticator",
+          "domain": "insticator.com",
+          "seller_type": "BOTH"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 12,
+    "site": "retailmenot.com",
+    "file": "ads",
+    "system": "amxrtb.com",
+    "seller_id": "105199371",
+    "raw_ads_txt": {
+      "final_url": "https://www.retailmenot.com/ads.txt",
+      "raw_lines": [
+        "amxrtb.com, 105199371, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=ziffdavis.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://amxrtb.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "105199371",
+          "domain": "ziffdavis.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 13,
+    "site": "plex.tv",
+    "file": "app-ads",
+    "system": "vizio.com",
+    "seller_id": "345045",
+    "raw_ads_txt": {
+      "final_url": "https://plex.tv/app-ads.txt",
+      "raw_lines": [
+        "vizio.com,345045,DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=plex.tv"
+      ],
+      "managers": [
+        "managerdomain=venatus.com, uk"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 14,
+    "site": "bongda24h.vn",
+    "file": "ads",
+    "system": "lkqd.net",
+    "seller_id": "304",
+    "raw_ads_txt": {
+      "final_url": "https://bongda24h.vn/ads.txt",
+      "raw_lines": [
+        "lkqd.net, 304, DIRECT, 59c49fa9598a0117"
+      ],
+      "owners": [
+        "OWNERDOMAIN=bongda24h.vn",
+        "OWNERDOMAIN=xoso.com.vn"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=anymanager.io",
+        "MANAGERDOMAIN=yieldmonk.com",
+        "MANAGERDOMAIN=genieegroup.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://lkqd.net/sellers.json",
+      "matches": [
+        {
+          "seller_id": "304",
+          "seller_type": "INTERMEDIARY",
+          "name": "Venatus Media Limited",
+          "domain": "hb.vntsm.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 15,
+    "site": "popsci.com",
+    "file": "ads",
+    "system": "pubmatic.com",
+    "seller_id": "156483",
+    "raw_ads_txt": {
+      "final_url": "https://popsci.com/ads.txt",
+      "raw_lines": [
+        "pubmatic.com,156483,DIRECT,5d62403b186f2ace",
+        "pubmatic.com, 156483, DIRECT, 5d62403b186f2ace"
+      ],
+      "owners": [
+        "OWNERDOMAIN=ziffdavis.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.pubmatic.com/sellers/data/sellers.json",
+      "matches": [
+        {
+          "seller_id": "156483",
+          "domain": "ign.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 16,
+    "site": "vijaykarnataka.com",
+    "file": "ads",
+    "system": "smartadserver.com",
+    "seller_id": "3694",
+    "raw_ads_txt": {
+      "final_url": "https://vijaykarnataka.com/ads.txt",
+      "raw_lines": [
+        "smartadserver.com, 3694, DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=indiatimes.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://ced-ns.sascdn.com:443/iab/sellers.json",
+      "matches": [
+        {
+          "seller_id": "3694",
+          "domain": "indiatimes.com",
+          "seller_type": "PUBLISHER",
+          "is_confidential": 0
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 17,
+    "site": "montevideo.com.uy",
+    "file": "ads",
+    "system": "33across.com",
+    "seller_id": "001Pg000007PnplIAC",
+    "raw_ads_txt": {
+      "final_url": "https://www.montevideo.com.uy/ads.txt",
+      "raw_lines": [
+        "33across.com,001Pg000007PnplIAC,DIRECT,bbea06d9c4d2853c"
+      ],
+      "owners": [
+        "OWNERDOMAIN=montevideo.com.uy"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=clickio.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://platform.33across.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "001Pg000007PnplIAC",
+          "name": "NM Server-Side",
+          "domain": "admagnetix.io",
+          "seller_type": "BOTH"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 18,
+    "site": "tvguia.es",
+    "file": "ads",
+    "system": "adtech-digital.com",
+    "seller_id": "adt5106",
+    "raw_ads_txt": {
+      "final_url": "https://www.tvguia.es/ads.txt",
+      "raw_lines": [
+        "adtech-digital.com,adt5106,DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=tvguia.es"
+      ],
+      "managers": [
+        "managerdomain=refinery89.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 19,
+    "site": "chefkoch.de",
+    "file": "app-ads",
+    "system": "pubmatic.com",
+    "seller_id": "157237",
+    "raw_ads_txt": {
+      "final_url": "https://www.chefkoch.de/app-ads.txt",
+      "raw_lines": [
+        "pubmatic.com,157237,DIRECT,5d62403b186f2ace"
+      ],
+      "owners": [
+        "ownerdomain=funkedigital.de"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.pubmatic.com/sellers/data/sellers.json",
+      "matches": [
+        {
+          "seller_id": "157237",
+          "domain": "funkedigital.de",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 20,
+    "site": "mynet.com",
+    "file": "app-ads",
+    "system": "pubmatic.com",
+    "seller_id": "95054",
+    "raw_ads_txt": {
+      "final_url": "https://www.mynet.com/app-ads.txt",
+      "raw_lines": [
+        "pubmatic.com, 95054, DIRECT, 5d62403b186f2ace"
+      ],
+      "owners": [
+        "OWNERDOMAIN=mynet.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.pubmatic.com/sellers/data/sellers.json",
+      "matches": [
+        {
+          "seller_id": "95054",
+          "name": "Insticator Inc. (dba The COOL Company)",
+          "domain": "insticator.com",
+          "seller_type": "INTERMEDIARY"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 21,
+    "site": "dpreview.com",
+    "file": "ads",
+    "system": "nativo.com",
+    "seller_id": "5707",
+    "raw_ads_txt": {
+      "final_url": "https://ads.adthrive.com/sites/65ea5069fa5c4c7032386304/ads.txt",
+      "raw_lines": [
+        "nativo.com, 5707, DIRECT, 59521ca7cc5e9fee #banner, video"
+      ],
+      "owners": [
+        "ownerdomain=gearpatrol.com"
+      ],
+      "managers": [
+        "managerdomain=cafemedia.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://iab.nativo.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "5707",
+          "name": "CMI Marketing, Inc. d/b/a Raptive",
+          "domain": "cafemedia.com",
+          "seller_type": "BOTH"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 22,
+    "site": "apartmenttherapy.com",
+    "file": "ads",
+    "system": "indexexchange.com",
+    "seller_id": "193034",
+    "raw_ads_txt": {
+      "final_url": "https://apartmenttherapy.com/ads.txt",
+      "raw_lines": [
+        "indexexchange.com, 193034, DIRECT, 50b1c356f2c5c8fc"
+      ],
+      "owners": [
+        "OWNERDOMAIN=apartmenttherapy.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.indexexchange.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "193034",
+          "domain": "apartmenttherapy.com",
+          "seller_type": "Publisher"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 23,
+    "site": "iq.com",
+    "file": "app-ads",
+    "system": "indexexchange.com",
+    "seller_id": "186407",
+    "raw_ads_txt": {
+      "final_url": "https://www.iq.com/app-ads.txt",
+      "raw_lines": [
+        "indexexchange.com, 186407, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=iq.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.indexexchange.com/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 24,
+    "site": "futbin.com",
+    "file": "ads",
+    "system": "appnexus.com",
+    "seller_id": "994",
+    "raw_ads_txt": {
+      "final_url": "https://www.futbin.com/ads.txt",
+      "raw_lines": [
+        "appnexus.com, 994, DIRECT, f5ab79cb980f11d1"
+      ],
+      "owners": [
+        "ownerdomain=bettercollective.com"
+      ],
+      "managers": [
+        "managerdomain=venatus.com",
+        "managerdomain=bettercollective.com, SE",
+        "managerdomain=bettercollective.com, DK",
+        "managerdomain=bettercollective.com, FI",
+        "managerdomain=bettercollective.com, NO",
+        "managerdomain=bettercollective.com, IS",
+        "managerdomain=bettercollective.com, BR",
+        "managerdomain=bettercollective.com, NL",
+        "managerdomain=bettercollective.com, FR",
+        "managerdomain=bettercollective.com, ES",
+        "managerdomain=bettercollective.com, BE",
+        "managerdomain=anzu.io,in-game"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://acdn.adnxs.com/sellers/1d/appnexus/sellers.json",
+      "matches": [
+        {
+          "seller_id": "994",
+          "seller_type": "BOTH",
+          "domain": "webads.eu",
+          "name": "WebAds NL"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 25,
+    "site": "exblog.jp",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-6275350146434873",
+    "raw_ads_txt": {
+      "final_url": "https://exblog.jp/ads.txt",
+      "raw_lines": [
+        "google.com, pub-6275350146434873, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=excite.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 26,
+    "site": "exblog.jp",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-8965144019606894",
+    "raw_ads_txt": {
+      "final_url": "https://exblog.jp/ads.txt",
+      "raw_lines": [
+        "google.com, pub-8965144019606894, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=excite.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 27,
+    "site": "jobbmintatv.pro",
+    "file": "ads",
+    "system": "e-planning.net",
+    "seller_id": "6dd3463134c6ef9b",
+    "raw_ads_txt": {
+      "final_url": "https://jobbmintatv.pro/ads.txt",
+      "raw_lines": [
+        "e-planning.net, 6dd3463134c6ef9b, DIRECT, c1ba615865ed87b2"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://e-planning.net/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 28,
+    "site": "goodreturns.in",
+    "file": "ads",
+    "system": "lijit.com",
+    "seller_id": "581084-eb",
+    "raw_ads_txt": {
+      "final_url": "https://www.goodreturns.in/ads.txt",
+      "raw_lines": [
+        "lijit.com, 581084-eb, DIRECT, fafdf38b16bf6b2b"
+      ],
+      "owners": [
+        "OWNERDOMAIN=oneindia.com"
+      ],
+      "managers": [
+        "managerdomain=digiadglobal.com",
+        "ManagerDomain=copper6.com",
+        "ManagerDomain=carliba.io"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://lijit.com/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 29,
+    "site": "wtr-lab.com",
+    "file": "ads",
+    "system": "zippormedia.com",
+    "seller_id": "22738518951",
+    "raw_ads_txt": {
+      "final_url": "https://wtr-lab.com/ads.txt",
+      "raw_lines": [
+        "zippormedia.com, 22738518951, DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=wtr-lab.com DAB+ linda",
+        "OWNERDOMAIN=pubrev.io",
+        "ownerdomain=pubrev.io"
+      ],
+      "managers": [
+        "managerdomain=themoneytizer.com",
+        "managerdomain=luponmedia.com",
+        "MANAGERDOMAIN=pubfuture.com",
+        "MANAGERDOMAIN=waardex.com, US",
+        "MANAGERDOMAIN=pubrev.io",
+        "MANAGERDOMAIN=nexbid.uk"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 30,
+    "site": "g5e.com",
+    "file": "app-ads",
+    "system": "yango-ads.com",
+    "seller_id": "105883804",
+    "raw_ads_txt": {
+      "final_url": "https://www.g5.com/app-ads.txt",
+      "raw_lines": [
+        "yango-ads.com, 105883804, DIRECT"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 31,
+    "site": "thekitchn.com",
+    "file": "ads",
+    "system": "themediagrid.com",
+    "seller_id": "BVAPNI",
+    "raw_ads_txt": {
+      "final_url": "https://thekitchn.com/ads.txt",
+      "raw_lines": [
+        "themediagrid.com, BVAPNI, DIRECT, 35d5010d7789b49d #CRITEO #PREBID"
+      ],
+      "owners": [
+        "OWNERDOMAIN=apartmenttherapy.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://themediagrid.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "BVAPNI",
+          "seller_type": "publisher",
+          "domain": "apartmenttherapy.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 32,
+    "site": "taboolanews.com",
+    "file": "ads",
+    "system": "taboola.com",
+    "seller_id": "1368794",
+    "raw_ads_txt": {
+      "final_url": "https://taboolanews.com/ads.txt",
+      "raw_lines": [
+        "taboola.com, 1368794, DIRECT, c228e6794e811952"
+      ],
+      "owners": [
+        "ownerdomain=taboolanews.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.taboola.com/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 33,
+    "site": "aljazeera.com",
+    "file": "ads",
+    "system": "teads.tv",
+    "seller_id": "25293",
+    "raw_ads_txt": {
+      "final_url": "https://www.aljazeera.com:443/ads.txt",
+      "raw_lines": [
+        "teads.tv, 25293, DIRECT, 15a9c44f6d26cbe1"
+      ],
+      "owners": [
+        "OWNERDOMAIN=network.aljazeera.net"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=freestar.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://sellers.teads.tv:443/sellers.json",
+      "matches": [
+        {
+          "seller_id": "25293",
+          "seller_type": "PUBLISHER",
+          "domain": "freestar.io"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 34,
+    "site": "raptive.com",
+    "file": "ads",
+    "system": "cafemedia.com",
+    "seller_id": "6aa80749ee1cdf52168bf4b3",
+    "raw_ads_txt": {
+      "final_url": "https://ads.adthrive.com/sites/697a52eb443d5925f4860183/ads.txt",
+      "raw_lines": [
+        "cafemedia.com, 6aa80749ee1cdf52168bf4b3, DIRECT, ecc1a0488da6f87f"
+      ],
+      "owners": [
+        "ownerdomain=cafemedia.com"
+      ],
+      "managers": [
+        "managerdomain=cafemedia.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://ads.cafemedia.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "6aa80749ee1cdf52168bf4b3",
+          "domain": "raptive.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 35,
+    "site": "procyclingstats.com",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-0679975395820445",
+    "raw_ads_txt": {
+      "final_url": "https://d36mgo01pyr5uh.cloudfront.net/5d252ef4-fe38-40b8-bfeb-2d833e73b4f4/ads.txt",
+      "raw_lines": [
+        "google.com,pub-0679975395820445,DIRECT,f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=procyclingstats.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=refinery89.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": [
+        {
+          "seller_id": "pub-0679975395820445",
+          "seller_type": "PUBLISHER",
+          "domain": "refinery89.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 36,
+    "site": "point-news.jp",
+    "file": "ads",
+    "system": "adyoulike.com",
+    "seller_id": "0993d3fa8116265a85dd6a6fd1d3fa75",
+    "raw_ads_txt": {
+      "final_url": "https://point-news.jp/ads.txt",
+      "raw_lines": [
+        "adyoulike.com, 0993d3fa8116265a85dd6a6fd1d3fa75, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=point-news.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://adyoulike.com/sellers.json",
+      "matches": [
+        {
+          "domain": "bidgx.com",
+          "is_confidential": 0,
+          "name": "Bidgency",
+          "seller_id": "0993d3fa8116265a85dd6a6fd1d3fa75",
+          "seller_type": "INTERMEDIARY"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 37,
+    "site": "pixiv.net",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-7329746023076980",
+    "raw_ads_txt": {
+      "final_url": "https://www.pixiv.net/ads.txt",
+      "raw_lines": [
+        "google.com, pub-7329746023076980, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=pixiv.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": [
+        {
+          "seller_id": "pub-7329746023076980",
+          "seller_type": "PUBLISHER",
+          "domain": "pixiv.co.jp"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 38,
+    "site": "playmods.net",
+    "file": "ads",
+    "system": "onetag.com",
+    "seller_id": "7f799d40d2e02a0",
+    "raw_ads_txt": {
+      "final_url": "https://playmods.net/ads.txt",
+      "raw_lines": [
+        "onetag.com,7f799d40d2e02a0,direct"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.onetag.net/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 39,
+    "site": "baltimoresun.com",
+    "file": "app-ads",
+    "system": "yahoo.com",
+    "seller_id": "59165",
+    "raw_ads_txt": {
+      "final_url": "https://baltimoresun.com/app-ads.txt",
+      "raw_lines": [
+        "yahoo.com, 59165, DIRECT, e1a5b5b6e3255540"
+      ],
+      "owners": [
+        "OWNERDOMAIN=tribpub.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.yahoo.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "59165",
+          "domain": "tribpub.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 40,
+    "site": "taboolanews.com",
+    "file": "app-ads",
+    "system": "taboola.com",
+    "seller_id": "1930662",
+    "raw_ads_txt": {
+      "final_url": "https://taboolanews.com/app-ads.txt",
+      "raw_lines": [
+        "taboola.com, 1930662, DIRECT, c228e6794e811952"
+      ],
+      "owners": [
+        "ownerdomain=taboolanews.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.taboola.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "1930662",
+          "domain": "taboolanews.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 41,
+    "site": "modrinth.com",
+    "file": "ads",
+    "system": "onetag.com",
+    "seller_id": "766cb9657525330",
+    "raw_ads_txt": {
+      "final_url": "https://modrinth.com/ads.txt",
+      "raw_lines": [
+        "onetag.com, 766cb9657525330, DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=modrinth.com"
+      ],
+      "managers": [
+        "managerdomain=aditude.io"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.onetag.net/sellers.json",
+      "matches": [
+        {
+          "seller_id": "766cb9657525330",
+          "is_confidential": 0,
+          "seller_type": "INTERMEDIARY",
+          "name": "Aditude Inc",
+          "domain": "aditude.io"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 42,
+    "site": "modrinth.com",
+    "file": "ads",
+    "system": "tappx.com",
+    "seller_id": "43721",
+    "raw_ads_txt": {
+      "final_url": "https://modrinth.com/ads.txt",
+      "raw_lines": [
+        "tappx.com, 43721, DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=modrinth.com"
+      ],
+      "managers": [
+        "managerdomain=aditude.io"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://tappx.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "43721",
+          "seller_type": "PUBLISHER",
+          "domain": "aditude.io"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 43,
+    "site": "libertatea.ro",
+    "file": "ads",
+    "system": "indexexchange.com",
+    "seller_id": "183983",
+    "raw_ads_txt": {
+      "final_url": "https://www.libertatea.ro/ads.txt",
+      "raw_lines": [
+        "indexexchange.com, 183983, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=ringier.ro"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.indexexchange.com/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 44,
+    "site": "snaptube.com",
+    "file": "ads",
+    "system": "motionspots.com",
+    "seller_id": "a9M6CaTvK38AJxF6R",
+    "raw_ads_txt": {
+      "final_url": "https://static.snaptube.in/ads/adx/ads.txt",
+      "raw_lines": [
+        "motionspots.com , a9M6CaTvK38AJxF6R, DIRECT"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 45,
+    "site": "gameloft.com",
+    "file": "app-ads",
+    "system": "onetag.com",
+    "seller_id": "82e44d118b79600",
+    "raw_ads_txt": {
+      "final_url": "https://gameloft.com/app-ads.txt",
+      "raw_lines": [
+        "onetag.com, 82e44d118b79600, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=gameloft.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.onetag.net/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 46,
+    "site": "impress.co.jp",
+    "file": "ads",
+    "system": "adingo.jp",
+    "seller_id": "9401",
+    "raw_ads_txt": {
+      "final_url": "http://www.impress.co.jp/ads.txt",
+      "raw_lines": [
+        "adingo.jp,9401,DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=impress.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://adingo.jp/sellers.json",
+      "matches": [
+        {
+          "seller_id": "9401",
+          "seller_type": "PUBLISHER",
+          "domain": "impress.co.jp",
+          "comment": ""
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 47,
+    "site": "atv.com.tr",
+    "file": "ads",
+    "system": "sovrn.com",
+    "seller_id": "277115",
+    "raw_ads_txt": {
+      "final_url": "https://www.atv.com.tr/ads.txt",
+      "raw_lines": [
+        "sovrn.com, 277115, DIRECT, fafdf38b16bf6b2b"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://lijit.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "277115",
+          "seller_type": "INTERMEDIARY",
+          "name": "VLN Servicios de Publicidad Integrales, S.I.",
+          "domain": "sunmedia.tv"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 48,
+    "site": "miniclip.com",
+    "file": "app-ads",
+    "system": "escalax.io",
+    "seller_id": "2",
+    "raw_ads_txt": {
+      "final_url": "https://miniclip.com/app-ads.txt",
+      "raw_lines": [
+        "escalax.io, 2, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=miniclip.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 49,
+    "site": "hindutamil.in",
+    "file": "ads",
+    "system": "criteo.com",
+    "seller_id": "B-069810",
+    "raw_ads_txt": {
+      "final_url": "https://www.hindutamil.in/ads.txt",
+      "raw_lines": [
+        "criteo.com, B-069810, DIRECT, 9fac4a4a87c2a44f"
+      ],
+      "owners": [
+        "OWNERDOMAIN= hindutamil.in",
+        "OWNERDOMAIN=hindutamil.in",
+        "OWNERDOMAIN=thinkwifi.online",
+        "OWNERDOMAIN=colonist.io"
+      ],
+      "managers": [
+        "MANAGERDOMAIN= themoneytizer.com",
+        "MANAGERDOMAIN=themoneytizer.com",
+        "MANAGERDOMAIN=setupad.com",
+        "MANAGERDOMAIN=adpushup.com",
+        "managerdomain=kolorowey.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://themediagrid.com/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": "cross_domain_redirect:themediagrid.com",
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 50,
+    "site": "gulfnews.com",
+    "file": "ads",
+    "system": "pubmatic.com",
+    "seller_id": "166664",
+    "raw_ads_txt": {
+      "final_url": "https://gulfnews.com/ads.txt",
+      "raw_lines": [
+        "pubmatic.com, 166664, DIRECT, 5d62403b186f2ace"
+      ],
+      "owners": [
+        "OWNERDOMAIN= gulfnews.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=adnimation.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.pubmatic.com/sellers/data/sellers.json",
+      "matches": [
+        {
+          "seller_id": "166664",
+          "domain": "gulfnews.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 51,
+    "site": "giga.de",
+    "file": "ads",
+    "system": "media.net",
+    "seller_id": "8CU167N7U",
+    "raw_ads_txt": {
+      "final_url": "https://www.giga.de:443/ads.txt",
+      "raw_lines": [
+        "media.net, 8CU167N7U, DIRECT, 818f58666cabc936"
+      ],
+      "owners": [
+        "ownerdomain=stroeer.com"
+      ],
+      "managers": [
+        "managerdomain=yieldlove.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.media.net/sellers.json",
+      "matches": [
+        {
+          "seller_id": "8CU167N7U",
+          "seller_type": "PUBLISHER",
+          "domain": "yieldlove.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 52,
+    "site": "hinet.net",
+    "file": "app-ads",
+    "system": "google.com",
+    "seller_id": "pub-4480984600091554",
+    "raw_ads_txt": {
+      "final_url": "https://hinet.net/app-ads.txt",
+      "raw_lines": [
+        "google.com, pub-4480984600091554, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=hinet.net"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 53,
+    "site": "thehindu.com",
+    "file": "ads",
+    "system": "onetag.com",
+    "seller_id": "93a4f8a07be82f0",
+    "raw_ads_txt": {
+      "final_url": "https://www.thehindu.com/ads.txt",
+      "raw_lines": [
+        "onetag.com, 93a4f8a07be82f0, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=thehindu.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.onetag.net/sellers.json",
+      "matches": [
+        {
+          "seller_id": "93a4f8a07be82f0",
+          "is_confidential": 0,
+          "seller_type": "PUBLISHER",
+          "domain": "thehindu.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 54,
+    "site": "pluto.tv",
+    "file": "ads",
+    "system": "gumgum.com",
+    "seller_id": "12222",
+    "raw_ads_txt": {
+      "final_url": "https://www.paramount.com/ads.txt",
+      "raw_lines": [
+        "gumgum.com, 12222, DIRECT, ffdef49475d318a9 #DISPLAY #US"
+      ],
+      "owners": [
+        "OWNERDOMAIN=paramount.com"
+      ],
+      "managers": [
+        "managerdomain=10.com.au, AU",
+        "managerdomain=azerion.com, AT",
+        "managerdomain=azerion.com, CH",
+        "managerdomain=blueantmedia.com, CA",
+        "managerdomain=pulsa.tv, ES",
+        "managerdomain=sky.com, GB",
+        "managerdomain=sky.it, IT",
+        "managerdomain=visoon.de, DE",
+        "managerdomain=zattoo.com, CH"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://gumgum.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "12222",
+          "domain": "paramount.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 55,
+    "site": "goodreturns.in",
+    "file": "ads",
+    "system": "conversantmedia.com",
+    "seller_id": "42037",
+    "raw_ads_txt": {
+      "final_url": "https://www.goodreturns.in/ads.txt",
+      "raw_lines": [
+        "conversantmedia.com, 42037, DIRECT, 03113cd04947736d"
+      ],
+      "owners": [
+        "OWNERDOMAIN=oneindia.com"
+      ],
+      "managers": [
+        "managerdomain=digiadglobal.com",
+        "ManagerDomain=copper6.com",
+        "ManagerDomain=carliba.io"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cpe.conversantmedia.com/assets/sellers/sellers.json",
+      "matches": [
+        {
+          "domain": "pixfuture.com",
+          "seller_id": "42037",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 56,
+    "site": "tuoitre.vn",
+    "file": "ads",
+    "system": "adbro.me",
+    "seller_id": "13d40370-e9cc-4fc9-ad9c-d27be73a5a80",
+    "raw_ads_txt": {
+      "final_url": "https://tuoitre.vn/ads.txt",
+      "raw_lines": [
+        "adbro.me, 13d40370-e9cc-4fc9-ad9c-d27be73a5a80, DIRECT",
+        "adbro.me, 13d40370-e9cc-4fc9-ad9c-d27be73a5a80, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=tuoitre.vn"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 57,
+    "site": "exblog.jp",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-1136328025164892",
+    "raw_ads_txt": {
+      "final_url": "https://exblog.jp/ads.txt",
+      "raw_lines": [
+        "google.com, pub-1136328025164892, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=excite.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 58,
+    "site": "ipowatch.in",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-5628538107279011",
+    "raw_ads_txt": {
+      "final_url": "https://ipowatch.in/ads.txt",
+      "raw_lines": [
+        "google.com, pub-5628538107279011, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "ownerdomain=ipowatch.in"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 59,
+    "site": "aol.com",
+    "file": "ads",
+    "system": "seedtag.com",
+    "seller_id": "6a0c69f036c9330007861e9e",
+    "raw_ads_txt": {
+      "final_url": "https://www.aol.com:443/ads.txt",
+      "raw_lines": [
+        "seedtag.com, 6a0c69f036c9330007861e9e, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=bendingspoons.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://seedtag.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "6a0c69f036c9330007861e9e",
+          "seller_type": "PUBLISHER",
+          "domain": "bendingspoons.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 60,
+    "site": "tribunnews.com",
+    "file": "ads",
+    "system": "33across.com",
+    "seller_id": "0010b00002e4MRRAA2",
+    "raw_ads_txt": {
+      "final_url": "https://www.tribunnews.com/ads.txt",
+      "raw_lines": [
+        "33across.com,0010b00002e4MRRAA2,DIRECT,bbea06d9c4d2853c"
+      ],
+      "owners": [
+        "ownerdomain=kgmedia.id",
+        "OWNERDOMAIN=tribunnews.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=adpushup.com",
+        "MANAGERDOMAIN=anymanager.io",
+        "managerdomain=pixfuture.com",
+        "managerdomain=pixfuture.com",
+        "MANAGERDOMAIN=clickio.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://platform.33across.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "0010b00002e4MRRAA2",
+          "domain": "nextmillennium.io",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 61,
+    "site": "dish.com",
+    "file": "ads",
+    "system": "pubmatic.com",
+    "seller_id": "167108",
+    "raw_ads_txt": {
+      "final_url": "https://www.dish.com/ads.txt",
+      "raw_lines": [
+        "pubmatic.com, 167108, DIRECT, 5d62403b186f2ace"
+      ],
+      "owners": [
+        "OwnerDomain=dish.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.pubmatic.com/sellers/data/sellers.json",
+      "matches": [
+        {
+          "seller_id": "167108",
+          "domain": "Dish.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 62,
+    "site": "udn.com",
+    "file": "ads",
+    "system": "lijit.com",
+    "seller_id": "396247-eb",
+    "raw_ads_txt": {
+      "final_url": "https://udn.com/ads.txt",
+      "raw_lines": [
+        "lijit.com, 396247-eb, DIRECT, fafdf38b16bf6b2b",
+        "lijit.com,396247-eb,DIRECT,fafdf38b16bf6b2b"
+      ],
+      "owners": [
+        "OWNERDOMAIN=udn.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://lijit.com/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 63,
+    "site": "24h.com.vn",
+    "file": "ads",
+    "system": "trustedstack.com",
+    "seller_id": "TSL5X13UO",
+    "raw_ads_txt": {
+      "final_url": "https://www.24h.com.vn/ads.txt",
+      "raw_lines": [
+        "trustedstack.com, TSL5X13UO, DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=24h.com.vn"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=vidcrunch.com",
+        "MANAGERDOMAIN=pubrev.io",
+        "MANAGERDOMAIN=themoneytizer.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://trustedstack.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "TSL5X13UO",
+          "seller_type": "PUBLISHER",
+          "domain": "vidcrunch.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 64,
+    "site": "setn.com",
+    "file": "ads",
+    "system": "smilewanted.com",
+    "seller_id": "3664",
+    "raw_ads_txt": {
+      "final_url": "https://www.setn.com/ads.txt",
+      "raw_lines": [
+        "smilewanted.com, 3664, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=setn.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=adpushup.com",
+        "ManagerDomain=vuukle.com",
+        "managerdomain=vidcrunch.com",
+        "managerdomain=gliacloud.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://smilewanted.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "3664",
+          "name": "Zelto Inc",
+          "domain": "adpushup.com",
+          "seller_type": "BOTH",
+          "is_confidential": 0
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 65,
+    "site": "sorrisi.com",
+    "file": "ads",
+    "system": "lijit.com",
+    "seller_id": "294200",
+    "raw_ads_txt": {
+      "final_url": "https://www.sorrisi.com/ads.txt",
+      "raw_lines": [
+        "lijit.com,294200,DIRECT,fafdf38b16bf6b2b"
+      ],
+      "owners": [
+        "OWNERDOMAIN=gruppomondadori.it"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=piemmemedia.it"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://lijit.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "294200",
+          "seller_type": "PUBLISHER",
+          "domain": "adasta.it"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 66,
+    "site": "mangafreak.me",
+    "file": "ads",
+    "system": "lijit.com",
+    "seller_id": "338850-eb",
+    "raw_ads_txt": {
+      "final_url": "https://ww3.mangafreak.me/ads.txt",
+      "raw_lines": [
+        "lijit.com, 338850-eb, DIRECT, fafdf38b16bf6b2b"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://lijit.com/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 67,
+    "site": "ctvnews.ca",
+    "file": "ads",
+    "system": "pubmatic.com",
+    "seller_id": "165573",
+    "raw_ads_txt": {
+      "final_url": "https://www.ctvnews.ca:443/ads.txt",
+      "raw_lines": [
+        "pubmatic.com, 165573, DIRECT, 5d62403b186f2ace"
+      ],
+      "owners": [
+        "OWNERDOMAIN=bell.ca"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.pubmatic.com/sellers/data/sellers.json",
+      "matches": [
+        {
+          "seller_id": "165573",
+          "name": "Bell Media CA - OB (via EB)",
+          "domain": "google.com",
+          "seller_type": "INTERMEDIARY"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "known_pattern",
+    "predicted_pattern": "google_open_bidding"
+  },
+  {
+    "id": 68,
+    "site": "fantasypros.com",
+    "file": "ads",
+    "system": "adyoulike.com",
+    "seller_id": "b67dcb8a5d24fd6b2713c26a3962c0f4",
+    "raw_ads_txt": {
+      "final_url": "https://a.pub.network/fantasypros-com/ads.txt",
+      "raw_lines": [
+        "adyoulike.com, b67dcb8a5d24fd6b2713c26a3962c0f4, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=fantasypros.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=freestar.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://adyoulike.com/sellers.json",
+      "matches": [
+        {
+          "domain": "adpushup.com",
+          "is_confidential": 0,
+          "seller_id": "b67dcb8a5d24fd6b2713c26a3962c0f4",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 69,
+    "site": "flashscore.com.tr",
+    "file": "ads",
+    "system": "aps.amazon.com",
+    "seller_id": "7ded9df9-9878-4f72-8df3-436f738ced32",
+    "raw_ads_txt": {
+      "final_url": "https://www.flashscore.com.tr/ads.txt",
+      "raw_lines": [
+        "aps.amazon.com, 7ded9df9-9878-4f72-8df3-436f738ced32, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=livesport.eu"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://aps.amazon.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "7ded9df9-9878-4f72-8df3-436f738ced32",
+          "domain": "livesport.eu",
+          "seller_type": "publisher"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 70,
+    "site": "wildlifestudios.com",
+    "file": "app-ads",
+    "system": "openx.com",
+    "seller_id": "559912325",
+    "raw_ads_txt": {
+      "final_url": "https://wildlifestudios.com/app-ads.txt",
+      "raw_lines": [
+        "openx.com, 559912325, DIRECT, 6a698e2ec38604c6"
+      ],
+      "owners": [
+        "ownerdomain=wildlifestudios.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://assets.openx.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "559912325",
+          "name": "StartApp Inc.",
+          "domain": "startapp.com",
+          "seller_type": "INTERMEDIARY",
+          "is_passthrough": 0
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 71,
+    "site": "playfootball.games",
+    "file": "app-ads",
+    "system": "aps.amazon.com",
+    "seller_id": "c915fab4-b589-4484-b7a8-a57f6ddde4b5",
+    "raw_ads_txt": {
+      "final_url": "https://playfootball.games/app-ads.txt",
+      "raw_lines": [
+        "aps.amazon.com, c915fab4-b589-4484-b7a8-a57f6ddde4b5, DIRECT"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://aps.amazon.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "c915fab4-b589-4484-b7a8-a57f6ddde4b5",
+          "name": "Football Co.",
+          "domain": "footballco.com",
+          "seller_type": "both"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 72,
+    "site": "crunchyroll.com",
+    "file": "app-ads",
+    "system": "aps.amazon.com",
+    "seller_id": "d9d992da-9b76-4545-bfcd-562e286e2658",
+    "raw_ads_txt": {
+      "final_url": "https://www.crunchyroll.com/app-ads.txt",
+      "raw_lines": [
+        "aps.amazon.com, d9d992da-9b76-4545-bfcd-562e286e2658, DIRECT",
+        "aps.amazon.com, d9d992da-9b76-4545-bfcd-562e286e2658, DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=crunchyroll.com"
+      ],
+      "managers": [
+        "managerdomain=tastemade.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://aps.amazon.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "d9d992da-9b76-4545-bfcd-562e286e2658",
+          "domain": "crunchyroll.com",
+          "seller_type": "publisher"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 73,
+    "site": "on3.com",
+    "file": "app-ads",
+    "system": "triplelift.com",
+    "seller_id": "10219-EB",
+    "raw_ads_txt": {
+      "final_url": "https://www.on3.com/app-ads.txt",
+      "raw_lines": [
+        "triplelift.com, 10219-EB, DIRECT , 6c33edb13117fd86"
+      ],
+      "owners": [
+        "OWNERDOMAIN=on3.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": "HTTPError:HTTP Error 403: Forbidden",
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 74,
+    "site": "zone-turf.fr",
+    "file": "ads",
+    "system": "ogury.com",
+    "seller_id": "f0f12228b66c6f9e4f8471bc93be1791",
+    "raw_ads_txt": {
+      "final_url": "https://www.zone-turf.fr:443/ads.txt",
+      "raw_lines": [
+        "ogury.com, f0f12228b66c6f9e4f8471bc93be1791, DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=rmcbfm-ads.com"
+      ],
+      "managers": [
+        "managerdomain=rmcbfm-ads.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://sellers.ogury.com/",
+      "matches": [
+        {
+          "seller_id": "f0f12228b66c6f9e4f8471bc93be1791",
+          "domain": "rmcbfm-ads.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 75,
+    "site": "holidaycheck.de",
+    "file": "ads",
+    "system": "seedtag.com",
+    "seller_id": "62d6cda59f05d60800750ae3",
+    "raw_ads_txt": {
+      "final_url": "https://www.holidaycheck.de/ads.txt",
+      "raw_lines": [
+        "seedtag.com, 62d6cda59f05d60800750ae3, DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=holidaycheck.de"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://seedtag.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "62d6cda59f05d60800750ae3",
+          "name": "Yieldlove GmbH",
+          "seller_type": "BOTH",
+          "domain": "yieldlove.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 76,
+    "site": "zee5.com",
+    "file": "app-ads",
+    "system": "adsolut.in",
+    "seller_id": "15806",
+    "raw_ads_txt": {
+      "final_url": "https://www.zee5.com/app-ads.txt",
+      "raw_lines": [
+        "Adsolut.in, 15806, DIRECT",
+        "Adsolut.in, 15806, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=zee5.com",
+        "OWNERDOMAIN=zee5.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=playstream.media",
+        "MANAGERDOMAIN=adsolut.in",
+        "managerdomain=lemmatechnologies.com",
+        "managerdomain=incrementx.com",
+        "MANAGERDOMAIN=streamlyn.com",
+        "MANAGERDOMAIN=tapmind.com",
+        "MANAGERDOMAIN=redmediasales.co.uk"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 77,
+    "site": "suntimes.com",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-5905948103615127",
+    "raw_ads_txt": {
+      "final_url": "https://chicago.suntimes.com/ads.txt",
+      "raw_lines": [
+        "google.com, pub-5905948103615127, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "ownerdomain=chicago.suntimes.com"
+      ],
+      "managers": [
+        "managerdomain=aditude.io"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": [
+        {
+          "seller_id": "pub-5905948103615127",
+          "seller_type": "PUBLISHER",
+          "domain": "suntimes.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 78,
+    "site": "exblog.jp",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-5976717503958281",
+    "raw_ads_txt": {
+      "final_url": "https://exblog.jp/ads.txt",
+      "raw_lines": [
+        "google.com, pub-5976717503958281, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=excite.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 79,
+    "site": "gcash.com",
+    "file": "ads",
+    "system": "pubnative.net",
+    "seller_id": "1009742",
+    "raw_ads_txt": {
+      "final_url": "https://cdn.prod.website-files.com/6385b55675a0bd614777a5c1/6a703f3bd699d52295391f08_ads.txt",
+      "raw_lines": [
+        "pubnative.net, 1009742, DIRECT, d641df8625486a7b",
+        "pubnative.net, 1009742, DIRECT, d641df8625486a7b"
+      ],
+      "owners": [
+        "OWNERDOMAIN=gcash.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://pubnative.net/sellers.json/",
+      "matches": [
+        {
+          "domain": "anymanager.io",
+          "seller_id": "1009742",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 80,
+    "site": "exblog.jp",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-4813831155453983",
+    "raw_ads_txt": {
+      "final_url": "https://exblog.jp/ads.txt",
+      "raw_lines": [
+        "google.com, pub-4813831155453983, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=excite.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 81,
+    "site": "knowyourmeme.com",
+    "file": "ads",
+    "system": "sharethrough.com",
+    "seller_id": "5b0da9d4",
+    "raw_ads_txt": {
+      "final_url": "https://config.playwire.com/dyn_ads/1025548/76617/ads.txt",
+      "raw_lines": [
+        "sharethrough.com, 5b0da9d4, DIRECT, d53b998a7bd4ecd2"
+      ],
+      "owners": [
+        "ownerdomain=literally.media"
+      ],
+      "managers": [
+        "managerdomain=playwire.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://iab.sharethrough.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "5b0da9d4",
+          "name": "Playwire Media - Prebid - TAM",
+          "domain": "playwire.com",
+          "seller_type": "INTERMEDIARY"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 82,
+    "site": "punchng.com",
+    "file": "ads",
+    "system": "improvedigital.com",
+    "seller_id": "1888",
+    "raw_ads_txt": {
+      "final_url": "https://punchng.com/ads.txt",
+      "raw_lines": [
+        "improvedigital.com, 1888, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=punchng.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://sellers.improvedigital.com:443/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 83,
+    "site": "rogers.com",
+    "file": "app-ads",
+    "system": "pubmatic.com",
+    "seller_id": "165763",
+    "raw_ads_txt": {
+      "final_url": "https://www.rogers.com/app-ads.txt",
+      "raw_lines": [
+        "pubmatic.com, 165763, DIRECT, 5d62403b186f2ace"
+      ],
+      "owners": [
+        "OWNERDOMAIN=rogers.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=xumo.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.pubmatic.com/sellers/data/sellers.json",
+      "matches": [
+        {
+          "seller_id": "165763",
+          "domain": "xumo.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 84,
+    "site": "tribuneindia.com",
+    "file": "ads",
+    "system": "axonix.com",
+    "seller_id": "56222",
+    "raw_ads_txt": {
+      "final_url": "https://www.tribuneindia.com/ads.txt",
+      "raw_lines": [
+        "axonix.com, 56222, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=tribuneindia.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=adpushup.com",
+        "ManagerDomain=vuukle.com",
+        "ManagerDomain=vuukle.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://axonix.com/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 85,
+    "site": "plex.tv",
+    "file": "app-ads",
+    "system": "pubmatic.com",
+    "seller_id": "159401",
+    "raw_ads_txt": {
+      "final_url": "https://plex.tv/app-ads.txt",
+      "raw_lines": [
+        "pubmatic.com,159401,DIRECT,5d62403b186f2ace"
+      ],
+      "owners": [
+        "OWNERDOMAIN=plex.tv"
+      ],
+      "managers": [
+        "managerdomain=venatus.com, uk"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.pubmatic.com/sellers/data/sellers.json",
+      "matches": [
+        {
+          "seller_id": "159401",
+          "name": "Venatus Media Ltd",
+          "domain": "venatus.com",
+          "seller_type": "INTERMEDIARY"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 86,
+    "site": "simplecast.com",
+    "file": "ads",
+    "system": "adswizz.com",
+    "seller_id": "547_179",
+    "raw_ads_txt": {
+      "final_url": "https://ads.simplecast.com/ads.txt",
+      "raw_lines": [
+        "adswizz.com, 547_179, DIRECT"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://supply.adswizz.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "547_179",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 87,
+    "site": "azet.sk",
+    "file": "ads",
+    "system": "smartadserver.com",
+    "seller_id": "3827",
+    "raw_ads_txt": {
+      "final_url": "https://www.azet.sk/ads.txt",
+      "raw_lines": [
+        "smartadserver.com, 3827, DIRECT"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://ced-ns.sascdn.com:443/iab/sellers.json",
+      "matches": [
+        {
+          "seller_id": "3827",
+          "domain": "wpartner.pl",
+          "seller_type": "PUBLISHER",
+          "is_confidential": 0
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 88,
+    "site": "thairath.co.th",
+    "file": "ads",
+    "system": "aps.amazon.com",
+    "seller_id": "5c3c4d42-c5ae-4bf5-a931-2f0dc2cf7912",
+    "raw_ads_txt": {
+      "final_url": "https://www.thairath.co.th/ads.txt",
+      "raw_lines": [
+        "aps.amazon.com, 5c3c4d42-c5ae-4bf5-a931-2f0dc2cf7912, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=thairath.co.th"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://aps.amazon.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "5c3c4d42-c5ae-4bf5-a931-2f0dc2cf7912",
+          "domain": "adtech-digital.ru",
+          "seller_type": "publisher"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 89,
+    "site": "directv.com",
+    "file": "app-ads",
+    "system": "telaria.com",
+    "seller_id": "dix75-37pl8",
+    "raw_ads_txt": {
+      "final_url": "https://www.directv.com/app-ads.txt",
+      "raw_lines": [
+        "telaria.com,dix75-37pl8,DIRECT,1a4e959a1b50034a"
+      ],
+      "owners": [
+        "OWNERDOMAIN=directv.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://tremorhub.com/sellers.json",
+      "matches": [
+        {
+          "domain": "directv.com",
+          "comment": "",
+          "seller_id": "dix75-37pl8",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 90,
+    "site": "kijiji.ca",
+    "file": "ads",
+    "system": "smartadserver.com",
+    "seller_id": "4485",
+    "raw_ads_txt": {
+      "final_url": "https://kijiji.ca/ads.txt",
+      "raw_lines": [
+        "smartadserver.com, 4485, DIRECT, 060d053dcf45cbf3"
+      ],
+      "owners": [
+        "OwnerDomain=kijiji.ca"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://ced-ns.sascdn.com:443/iab/sellers.json",
+      "matches": [
+        {
+          "seller_id": "4485",
+          "name": "Blockthrough",
+          "domain": "blockthrough.com",
+          "seller_type": "INTERMEDIARY",
+          "is_confidential": 0
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 91,
+    "site": "groupon.com",
+    "file": "ads",
+    "system": "yahoo.com",
+    "seller_id": "57064",
+    "raw_ads_txt": {
+      "final_url": "https://www.groupon.com/ads.txt",
+      "raw_lines": [
+        "Yahoo.com, 57064, DIRECT, e1a5b5b6e3255540"
+      ],
+      "owners": [
+        "OWNERDOMAIN=groupon.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=freestar.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.yahoo.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "57064",
+          "name": "Freestar",
+          "domain": "freestar.com",
+          "seller_type": "INTERMEDIARY"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 92,
+    "site": "ibtimes.co.uk",
+    "file": "ads",
+    "system": "onetag.com",
+    "seller_id": "8e3f5db123b049b",
+    "raw_ads_txt": {
+      "final_url": "https://www.ibtimes.co.uk/ads.txt",
+      "raw_lines": [
+        "onetag.com, 8e3f5db123b049b, DIRECT"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.onetag.net/sellers.json",
+      "matches": [
+        {
+          "seller_id": "8e3f5db123b049b",
+          "is_confidential": 0,
+          "seller_type": "INTERMEDIARY",
+          "name": "Auth Consulting Limited",
+          "domain": "shinka.io"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 93,
+    "site": "exblog.jp",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-9670521963222829",
+    "raw_ads_txt": {
+      "final_url": "https://exblog.jp/ads.txt",
+      "raw_lines": [
+        "google.com, pub-9670521963222829, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=excite.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 94,
+    "site": "timesofisrael.com",
+    "file": "ads",
+    "system": "openx.com",
+    "seller_id": "545622352",
+    "raw_ads_txt": {
+      "final_url": "https://www.timesofisrael.com/ads.txt",
+      "raw_lines": [
+        "openx.com, 545622352, DIRECT, 6a698e2ec38604c6"
+      ],
+      "owners": [
+        "OwnerDomain=timesofisrael.com"
+      ],
+      "managers": [
+        "managerdomain=ascendeum.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://assets.openx.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "545622352",
+          "domain": "apexflowsdk.com",
+          "seller_type": "PUBLISHER",
+          "is_passthrough": 0
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 95,
+    "site": "storm.mg",
+    "file": "ads",
+    "system": "rubiconproject.com",
+    "seller_id": "20486",
+    "raw_ads_txt": {
+      "final_url": "https://www.storm.mg/ads.txt",
+      "raw_lines": [
+        "rubiconproject.com, 20486, DIRECT, 0bfd66d529a55807"
+      ],
+      "owners": [],
+      "managers": [
+        "MANAGERDOMAIN=vidcrunch.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://rubiconproject.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "20486",
+          "name": "Google",
+          "domain": "google.com",
+          "seller_type": "INTERMEDIARY",
+          "comment": "Andbeyond Media - Exchange Bidding"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "known_pattern",
+    "predicted_pattern": "google_open_bidding"
+  },
+  {
+    "id": 96,
+    "site": "exblog.jp",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-7660690756721881",
+    "raw_ads_txt": {
+      "final_url": "https://exblog.jp/ads.txt",
+      "raw_lines": [
+        "google.com, pub-7660690756721881, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=excite.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 97,
+    "site": "thediplomat.com",
+    "file": "ads",
+    "system": "sparteo.com",
+    "seller_id": "4ee3edc3-cfd4-5ab9-a689-dcc7de9f1c50",
+    "raw_ads_txt": {
+      "final_url": "https://gateway.actirise.com/services/adstxt/ffa5d8df-7713-5642-af8e-4fe8498e3425",
+      "raw_lines": [
+        "sparteo.com, 4ee3edc3-cfd4-5ab9-a689-dcc7de9f1c50, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=thediplomat.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=sparteo.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://sparteo.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "4ee3edc3-cfd4-5ab9-a689-dcc7de9f1c50",
+          "domain": "thediplomat.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 98,
+    "site": "op.gg",
+    "file": "ads",
+    "system": "smartadserver.com",
+    "seller_id": "4071",
+    "raw_ads_txt": {
+      "final_url": "https://op.gg/ads.txt",
+      "raw_lines": [
+        "smartadserver.com, 4071, DIRECT",
+        "smartadserver.com, 4071, DIRECT",
+        "smartadserver.com, 4071, DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=op.gg",
+        "ownerdomain=op.gg"
+      ],
+      "managers": [
+        "managerdomain=rev.iq",
+        "managerdomain=op.gg",
+        "MANAGERDOMAIN=anymanager.io",
+        "Managerdomain=vidcrunch.com",
+        "managerdomain=venatus.com, GB",
+        "managerdomain=venatus.com, FR",
+        "managerdomain=venatus.com, DE",
+        "managerdomain=venatus.com, AU",
+        "managerdomain=venatus.com, NZ"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://ced-ns.sascdn.com:443/iab/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 99,
+    "site": "imo.im",
+    "file": "app-ads",
+    "system": "adtarget.com.tr",
+    "seller_id": "733270",
+    "raw_ads_txt": {
+      "final_url": "https://imo.im/app-ads.txt",
+      "raw_lines": [
+        "adtarget.com.tr, 733270, direct"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 100,
+    "site": "mangago.me",
+    "file": "ads",
+    "system": "e-planning.net",
+    "seller_id": "f79fe03e990301be",
+    "raw_ads_txt": {
+      "final_url": "https://www.mangago.me/ads.txt",
+      "raw_lines": [
+        "e-planning.net,f79fe03e990301be,DIRECT,c1ba615865ed87b2"
+      ],
+      "owners": [
+        "OWNERDOMAIN=pubrev.io",
+        "OWNERDOMAIN=",
+        "ownerdomain=",
+        "ownerdomain=24h.com.vn"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=pubfuture.com",
+        "MANAGERDOMAIN=waardex.com, US",
+        "MANAGERDOMAIN=pubrev.io",
+        "managerdomain=revbid.net",
+        "MANAGERDOMAIN=themoneytizer.com",
+        "managerdomain=empower.net"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://e-planning.net/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 101,
+    "site": "go.com",
+    "file": "ads",
+    "system": "telaria.com",
+    "seller_id": "i79zj-650ov",
+    "raw_ads_txt": {
+      "final_url": "https://www.go.com/ads.txt",
+      "raw_lines": [
+        "telaria.com,i79zj-650ov,DIRECT,1a4e959a1b50034a #Magnite"
+      ],
+      "owners": [
+        "OWNERDOMAIN=disney.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=theglobeandmail.com, CA"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://tremorhub.com/sellers.json",
+      "matches": [
+        {
+          "domain": "disney.com",
+          "comment": "",
+          "seller_id": "i79zj-650ov",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 102,
+    "site": "yandex.com",
+    "file": "ads",
+    "system": "inmobi.com",
+    "seller_id": "67009bc158b64a31ab1cef04bfd2e9e3",
+    "raw_ads_txt": {
+      "final_url": "https://yandex.com/ads.txt",
+      "raw_lines": [
+        "inmobi.com,67009bc158b64a31ab1cef04bfd2e9e3,DIRECT,83e75a7ae333ca9d"
+      ],
+      "owners": [
+        "OWNERDOMAIN=playhop.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=publift.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.inmobi.com/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": null
+  },
+  {
+    "id": 103,
+    "site": "gamespot.com",
+    "file": "ads",
+    "system": "indexexchange.com",
+    "seller_id": "183085",
+    "raw_ads_txt": {
+      "final_url": "https://www.gamespot.com/ads.txt",
+      "raw_lines": [
+        "indexexchange.com, 183085, DIRECT, 50b1c356f2c5c8fc\t#Banner #Instream #Outstream\t#GLOBAL"
+      ],
+      "owners": [
+        "OWNERDOMAIN=fandom.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.indexexchange.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "183085",
+          "domain": "fandom.com",
+          "seller_type": "Publisher"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 104,
+    "site": "setn.com",
+    "file": "app-ads",
+    "system": "aniview.com",
+    "seller_id": "660be034b6c178d1fb0f7487",
+    "raw_ads_txt": {
+      "final_url": "https://www.setn.com/app-ads.txt",
+      "raw_lines": [
+        "aniview.com, 660be034b6c178d1fb0f7487, DIRECT, 78b21b97965ec3f8"
+      ],
+      "owners": [
+        "OWNERDOMAIN=setn.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=adpushup.com",
+        "ManagerDomain=vuukle.com",
+        "managerdomain=vidcrunch.com",
+        "managerdomain=gliacloud.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://sellers.aniview.com/59c9148628a0612da3689288/sellers.json",
+      "matches": [
+        {
+          "seller_id": "660be034b6c178d1fb0f7487",
+          "seller_type": "PUBLISHER",
+          "domain": "setn.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 105,
+    "site": "funda.nl",
+    "file": "ads",
+    "system": "rubiconproject.com",
+    "seller_id": "29173",
+    "raw_ads_txt": {
+      "final_url": "https://www.funda.nl/ads.txt",
+      "raw_lines": [
+        "rubiconproject.com, 29173, DIRECT, 0bfd66d529a55807"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://rubiconproject.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "29173",
+          "domain": "funda.nl",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 106,
+    "site": "elmundo.es",
+    "file": "app-ads",
+    "system": "openx.com",
+    "seller_id": "539692529",
+    "raw_ads_txt": {
+      "final_url": "https://www.elmundo.es/app-ads.txt",
+      "raw_lines": [
+        "openx.com, 539692529, DIRECT, 6a698e2ec38604c6"
+      ],
+      "owners": [
+        "OWNERDOMAIN=unidadeditorial.es"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=numatec.com, AR, BO, BR, CL, CO, DO, EC, SV, GT, HN, MX, NI, PA, PY, PE, UY, VE"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://assets.openx.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "539692529",
+          "domain": "unidadeditorial.com",
+          "seller_type": "PUBLISHER",
+          "is_passthrough": 0
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 107,
+    "site": "theguardian.com",
+    "file": "ads",
+    "system": "themediagrid.com",
+    "seller_id": "T751LV",
+    "raw_ads_txt": {
+      "final_url": "https://www.theguardian.com/ads.txt",
+      "raw_lines": [
+        "themediagrid.com, T751LV, DIRECT, 9fac4a4a87c2a44f #WW #Ozone"
+      ],
+      "owners": [
+        "OWNERDOMAIN=theguardian.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=theglobeandmail.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://themediagrid.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "T751LV",
+          "seller_type": "publisher",
+          "domain": "theguardian.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "clean",
+    "predicted_pattern": null
+  },
+  {
+    "id": 108,
+    "site": "yandex.uz",
+    "file": "ads",
+    "system": "lijit.com",
+    "seller_id": "437190",
+    "raw_ads_txt": {
+      "final_url": "https://yandex.uz/ads.txt",
+      "raw_lines": [
+        "lijit.com,437190,DIRECT,fafdf38b16bf6b2b"
+      ],
+      "owners": [
+        "OWNERDOMAIN=playhop.com"
+      ],
+      "managers": [
+        "MANAGERDOMAIN=publift.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://lijit.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "437190",
+          "seller_type": "INTERMEDIARY",
+          "name": "walletcircle.co",
+          "domain": "walletcircle.co"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 109,
+    "site": "lacunads.com",
+    "file": "app-ads",
+    "system": "bidmachine.io",
+    "seller_id": "200",
+    "raw_ads_txt": {
+      "final_url": "https://lacunads.com/app-ads.txt",
+      "raw_lines": [
+        "bidmachine.io,200,DIRECT"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://www.bidmachine.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "200",
+          "name": "Yandex SSP",
+          "domain": "yandex.com",
+          "seller_type": "INTERMEDIARY"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 110,
+    "site": "askubuntu.com",
+    "file": "ads",
+    "system": "sharethrough.com",
+    "seller_id": "ihEakuAT",
+    "raw_ads_txt": {
+      "final_url": "https://askubuntu.com/ads.txt",
+      "raw_lines": [
+        "sharethrough.com, ihEakuAT, DIRECT, d53b998a7bd4ecd2"
+      ],
+      "owners": [
+        "OwnerDomain=stackoverflow.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://iab.sharethrough.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "ihEakuAT",
+          "domain": "stackoverflow.com",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 111,
+    "site": "gamesradar.com",
+    "file": "ads",
+    "system": "openx.com",
+    "seller_id": "536878223",
+    "raw_ads_txt": {
+      "final_url": "https://www.gamesradar.com/ads.txt",
+      "raw_lines": [
+        "openx.com, 536878223, DIRECT, 6a698e2ec38604c6"
+      ],
+      "owners": [
+        "ownerdomain=futureplc.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://assets.openx.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "536878223",
+          "domain": "futureplc.com",
+          "seller_type": "PUBLISHER",
+          "is_passthrough": 0
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "owner_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 112,
+    "site": "exblog.jp",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-4321396069039181",
+    "raw_ads_txt": {
+      "final_url": "https://exblog.jp/ads.txt",
+      "raw_lines": [
+        "google.com, pub-4321396069039181, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=excite.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 113,
+    "site": "exblog.jp",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-1909321024162963",
+    "raw_ads_txt": {
+      "final_url": "https://exblog.jp/ads.txt",
+      "raw_lines": [
+        "google.com, pub-1909321024162963, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=excite.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 114,
+    "site": "diariodolitoral.com.br",
+    "file": "ads",
+    "system": "audioboost.com",
+    "seller_id": "1015368",
+    "raw_ads_txt": {
+      "final_url": "https://www.diariodolitoral.com.br/ads.txt",
+      "raw_lines": [
+        "audioboost.com, 1015368, DIRECT"
+      ],
+      "owners": [],
+      "managers": [
+        "MANAGERDOMAIN=membrana-media.com",
+        "managerdomain=adipolo.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 115,
+    "site": "discovermagazine.com",
+    "file": "ads",
+    "system": "triplelift.com",
+    "seller_id": "6616-EB",
+    "raw_ads_txt": {
+      "final_url": "https://www.discovermagazine.com/ads.txt",
+      "raw_lines": [
+        "triplelift.com, 6616-EB, DIRECT, 6c33edb13117fd86"
+      ],
+      "owners": [
+        "ownerdomain=discovermagazine.com"
+      ],
+      "managers": [
+        "managerdomain=playwire.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": false
+    },
+    "system_available_in_graph": false,
+    "unavailable_reason": "HTTPError:HTTP Error 403: Forbidden",
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "cant_check",
+    "predicted_pattern": null
+  },
+  {
+    "id": 116,
+    "site": "exblog.jp",
+    "file": "ads",
+    "system": "google.com",
+    "seller_id": "pub-9231157422159218",
+    "raw_ads_txt": {
+      "final_url": "https://exblog.jp/ads.txt",
+      "raw_lines": [
+        "google.com, pub-9231157422159218, DIRECT, f08c47fec0942fa0"
+      ],
+      "owners": [
+        "OWNERDOMAIN=excite.co.jp"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://storage.googleapis.com/adx-rtb-dictionaries/sellers.json",
+      "matches": []
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "id_missing",
+    "predicted_pattern": "google_not_listed"
+  },
+  {
+    "id": 117,
+    "site": "esuteru.com",
+    "file": "ads",
+    "system": "pubmatic.com",
+    "seller_id": "159078",
+    "raw_ads_txt": {
+      "final_url": "http://blog.esuteru.com/ads.txt",
+      "raw_lines": [
+        "pubmatic.com, 159078, DIRECT, 5d62403b186f2ace"
+      ],
+      "owners": [],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://cdn.pubmatic.com/sellers/data/sellers.json",
+      "matches": [
+        {
+          "seller_id": "159078",
+          "name": "Adtarget Medya AS",
+          "domain": "adtarget.com.tr",
+          "seller_type": "INTERMEDIARY"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  },
+  {
+    "id": 118,
+    "site": "asianetnews.com",
+    "file": "app-ads",
+    "system": "adyoulike.com",
+    "seller_id": "f3bfb98aca1c08b1800066ac12fba69b",
+    "raw_ads_txt": {
+      "final_url": "https://www.asianetnews.com/app-ads.txt",
+      "raw_lines": [
+        "adyoulike.com, f3bfb98aca1c08b1800066ac12fba69b, direct"
+      ],
+      "owners": [],
+      "managers": [
+        "ManagerDomain=vuukle.com",
+        "ManagerDomain=vuukle.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://adyoulike.com/sellers.json",
+      "matches": [
+        {
+          "domain": "vdo.ai",
+          "is_confidential": 0,
+          "seller_id": "f3bfb98aca1c08b1800066ac12fba69b",
+          "seller_type": "PUBLISHER"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "unexplained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 119,
+    "site": "tiermaker.com",
+    "file": "ads",
+    "system": "trustedstack.com",
+    "seller_id": "TSUKNZU26",
+    "raw_ads_txt": {
+      "final_url": "https://adstxt.mediavine.com/sites/tiermaker/ads.txt",
+      "raw_lines": [
+        "trustedstack.com, TSUKNZU26, DIRECT"
+      ],
+      "owners": [
+        "ownerdomain=spinwheelmaker.com"
+      ],
+      "managers": [
+        "managerdomain=mediavine.com"
+      ]
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://trustedstack.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "TSUKNZU26",
+          "name": "Mediavine, Inc",
+          "seller_type": "INTERMEDIARY",
+          "domain": "mediavine.com"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "manager_explained",
+    "predicted_pattern": null
+  },
+  {
+    "id": 120,
+    "site": "cronista.com",
+    "file": "ads",
+    "system": "aps.amazon.com",
+    "seller_id": "4cd01fd0-0780-4b33-a4da-c39467660185",
+    "raw_ads_txt": {
+      "final_url": "https://www.cronista.com:443/ads.txt",
+      "raw_lines": [
+        "aps.amazon.com,4cd01fd0-0780-4b33-a4da-c39467660185, DIRECT"
+      ],
+      "owners": [
+        "OWNERDOMAIN=cronista.com"
+      ],
+      "managers": []
+    },
+    "raw_sellers_json": {
+      "cache_present": true,
+      "final_url": "https://aps.amazon.com/sellers.json",
+      "matches": [
+        {
+          "seller_id": "4cd01fd0-0780-4b33-a4da-c39467660185",
+          "name": "AppendAd Ltd (DBA FirstImpression.io)",
+          "domain": "firstimpression.io",
+          "seller_type": "intermediary"
+        }
+      ]
+    },
+    "system_available_in_graph": true,
+    "unavailable_reason": null,
+    "hand_label": null,
+    "notes": "",
+    "predicted_class": "vendor_declared_direct",
+    "predicted_pattern": null
+  }
+]

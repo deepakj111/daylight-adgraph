@@ -1,0 +1,106 @@
+{
+  "n": 120,
+  "agreements": 116,
+  "accuracy": 0.9667,
+  "ci_95_method": "wilson",
+  "ci_95_range": [
+    0.9174,
+    0.987
+  ],
+  "per_class": {
+    "cant_check": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "total_pred": 15,
+      "precision": 1.0
+    },
+    "clean": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "total_pred": 15,
+      "precision": 1.0
+    },
+    "id_missing": {
+      "tp": 27,
+      "fp": 0,
+      "fn": 0,
+      "total_pred": 27,
+      "precision": 1.0
+    },
+    "known_pattern": {
+      "tp": 3,
+      "fp": 0,
+      "fn": 0,
+      "total_pred": 3,
+      "precision": 1.0
+    },
+    "manager_explained": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 1,
+      "total_pred": 15,
+      "precision": 1.0
+    },
+    "owner_explained": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 3,
+      "total_pred": 15,
+      "precision": 1.0
+    },
+    "unexplained": {
+      "tp": 11,
+      "fp": 4,
+      "fn": 0,
+      "total_pred": 15,
+      "precision": 0.7333
+    },
+    "vendor_declared_direct": {
+      "tp": 15,
+      "fp": 0,
+      "fn": 0,
+      "total_pred": 15,
+      "precision": 1.0
+    }
+  },
+  "mismatches": [
+    {
+      "id": 2,
+      "site": "sport.es",
+      "system": "taboola.com",
+      "seller_id": "2130581",
+      "predicted": "unexplained",
+      "hand_label": "owner_explained",
+      "notes": "prensaiberica.es / epi.es (Editorial Prensa Iberica)"
+    },
+    {
+      "id": 15,
+      "site": "popsci.com",
+      "system": "pubmatic.com",
+      "seller_id": "156483",
+      "predicted": "unexplained",
+      "hand_label": "owner_explained",
+      "notes": "ziffdavis.com owns ign.com"
+    },
+    {
+      "id": 33,
+      "site": "aljazeera.com",
+      "system": "teads.tv",
+      "seller_id": "25293",
+      "predicted": "unexplained",
+      "hand_label": "manager_explained",
+      "notes": "freestar.com / freestar.io same company"
+    },
+    {
+      "id": 106,
+      "site": "elmundo.es",
+      "system": "openx.com",
+      "seller_id": "539692529",
+      "predicted": "unexplained",
+      "hand_label": "owner_explained",
+      "notes": "unidadeditorial.es / unidadeditorial.com same company"
+    }
+  ]
+}

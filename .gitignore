@@ -11,6 +11,8 @@ dist/
 data/cache/
 data/build/
 data/crawl.log
+data/build.log
+data/viz/
 *.rl.tmp
 
 # Never commit secrets

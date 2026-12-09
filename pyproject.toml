@@ -12,6 +12,8 @@ license = { text = "MIT" }
 dependencies = [
     # Relate is experimental; pin the exact version the store was built and tested with.
     "relate-db==1.5.0",
+    "pyyaml==6.0.4",
+    "mcp==2.3.0",  # pinned: the MCP SDK API changed between major versions
 ]
 
 [project.optional-dependencies]
@@ -22,6 +24,9 @@ daylight = "daylight.cli:main"
 
 [tool.setuptools.packages.find]
 where = ["src"]
+
+[tool.setuptools.package-data]
+daylight = ["data/public_suffix_list.dat"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]

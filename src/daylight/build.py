@@ -23,6 +23,12 @@ import os
 import shutil
 import subprocess
 
+import relate
+
+from .classify import enrich_graph
+from .domains import registrable_domain
+from .sellers import validate_sellers_url
+
 
 def _rows(path):
     with gzip.open(path, "rt", encoding="utf-8") as f:
@@ -48,15 +54,31 @@ def _csv(path, header, rows):
     return n
 
 
-def build(snapshot: str, out_path: str, work_dir: str, relate_bin: str = "relate") -> str:
+def build(snapshot: str, out_path: str, work_dir: str, relate_bin: str = "relate", rules_path: str | None = None) -> str:
     pubs = list(_rows(os.path.join(snapshot, "publishers.jsonl.gz")))
     decls = list(_rows(os.path.join(snapshot, "declarations.jsonl.gz")))
     sellers = list(_rows(os.path.join(snapshot, "sellers.jsonl.gz")))
     systems = list(_rows(os.path.join(snapshot, "systems.jsonl.gz")))
     manifest = json.load(open(os.path.join(snapshot, "manifest.json")))
 
-    available = {s["system"]: s.get("available", False) for s in systems}
-    listed = {(s["system"], s["seller_id"]): s for s in sellers}
+    sys_meta: dict[str, dict] = {}
+    for s in systems:
+        avail = bool(s.get("available", False))
+        reason = s.get("unavailable_reason")
+        if avail and s.get("final_url"):
+            ok, redir_reason = validate_sellers_url(s["system"], s["final_url"])
+            if not ok:
+                avail = False
+                reason = redir_reason
+        sys_meta[s["system"]] = {
+            "available": avail,
+            "unavailable_reason": reason,
+            "references": s.get("references"),
+            "sellers_total": s.get("sellers_total") if avail else None,
+        }
+
+    available = {k: v["available"] for k, v in sys_meta.items()}
+    listed = {(s["system"], s["seller_id"]): s for s in sellers if available.get(s["system"], False)}
 
     # ---- nodes
     domains: dict[str, dict] = {}
@@ -92,19 +114,26 @@ def build(snapshot: str, out_path: str, work_dir: str, relate_bin: str = "relate
     for d in decls:
         acct(d["system"], d["seller_id"])
     for s in sellers:
-        acct(s["system"], s["seller_id"])
+        if available.get(s["system"], False):
+            acct(s["system"], s["seller_id"])
 
     os.makedirs(work_dir, exist_ok=True)
     W = lambda n: os.path.join(work_dir, n)
     counts = {}
-    counts["Domain"] = _csv(W("domains.csv"), ["name:ID(Domain)", "rank:int", ":LABEL"],
-                            ((n, v["rank"], "Publisher" if v["publisher"] else None) for n, v in sorted(domains.items())))
-    counts["AdSystem"] = _csv(W("systems.csv"), ["name:ID(AdSystem)", "available:boolean", "references:int", "sellers_total:int"],
-                              ((n, available.get(n, False), next((s.get("references") for s in systems if s["system"] == n), None),
-                                next((s.get("sellers_total") for s in systems if s["system"] == n), None)) for n in sorted(system_names)))
+    counts["Domain"] = _csv(
+        W("domains.csv"),
+        ["name:ID(Domain)", "reg", "rank:int", ":LABEL"],
+        ((n, registrable_domain(n), v["rank"], "Publisher" if v["publisher"] else None) for n, v in sorted(domains.items())),
+    )
+    counts["AdSystem"] = _csv(
+        W("systems.csv"),
+        ["name:ID(AdSystem)", "available:boolean", "unavailable_reason", "references:int", "sellers_total:int"],
+        ((n, available.get(n, False), sys_meta.get(n, {}).get("unavailable_reason"),
+          sys_meta.get(n, {}).get("references"), sys_meta.get(n, {}).get("sellers_total")) for n in sorted(system_names)),
+    )
     counts["Account"] = _csv(W("accounts.csv"),
-                             ["key:ID(Account)", "system", "seller_id", "listed:boolean", "seller_type", "seller_domain",
-                              "confidential:boolean", "passthrough:boolean", "seller_name"],
+                             ["key:ID(Account)", "system:string", "seller_id:string", "listed:boolean", "seller_type:string", "seller_domain:string",
+                              "confidential:boolean", "passthrough:boolean", "seller_name:string"],
                              ((k, a["system"], a["seller_id"], a["listed"], a["seller_type"], a["seller_domain"], a["confidential"],
                                a["passthrough"], a["seller_name"]) for k, a in sorted(accounts.items())))
 
@@ -128,15 +157,37 @@ def build(snapshot: str, out_path: str, work_dir: str, relate_bin: str = "relate
     cmd = [relate_bin, "import", "--database", tmp, "--json",
            "--nodes", f"Domain={W('domains.csv')}", "--nodes", f"AdSystem={W('systems.csv')}", "--nodes", f"Account={W('accounts.csv')}"]
     for t in ("DECLARES", "ON", "PAID_TO", "OWNED_BY", "MANAGED_BY", "RUNS"):
-        cmd += ["--relationships", f"{t}={W(t.lower() + '.csv')}"]
+        if counts[t] > 0:
+            cmd += ["--relationships", f"{t}={W(t.lower() + '.csv')}"]
     res = subprocess.run(cmd, capture_output=True, text=True)
     if res.returncode != 0:
         raise SystemExit(f"relate import failed:\n{res.stdout}\n{res.stderr}")
+
+    db = relate.connect(tmp)
+    try:
+        db.execute("CREATE INDEX publisher_name IF NOT EXISTS FOR (p:Publisher) ON (p.name)")
+        db.execute("CREATE INDEX domain_reg IF NOT EXISTS FOR (d:Domain) ON (d.reg)")
+        db.commit()
+        class_rows = enrich_graph(db, rules_path=rules_path)
+    finally:
+        db.close()
+
+    # Compact WAL/delta segments created by classification SET updates back into a minimal .rl bundle.
+    compacted = f"{root}.compacted{ext}"
+    if os.path.exists(compacted):
+        shutil.rmtree(compacted) if os.path.isdir(compacted) else os.remove(compacted)
+    clone_res = subprocess.run([relate_bin, "clone", tmp, compacted], capture_output=True, text=True)
+    if clone_res.returncode != 0:
+        raise SystemExit(f"relate clone compaction failed:\n{clone_res.stdout}\n{clone_res.stderr}")
+    shutil.rmtree(tmp) if os.path.isdir(tmp) else os.remove(tmp)
+
     if os.path.exists(out_path):
         shutil.rmtree(out_path) if os.path.isdir(out_path) else os.remove(out_path)
-    os.replace(tmp, out_path)
-    json.dump({"snapshot": os.path.basename(snapshot), "manifest": manifest, "counts": counts},
+    os.replace(compacted, out_path)
+    json.dump({"snapshot": os.path.basename(snapshot), "manifest": manifest, "counts": counts,
+               "classification": class_rows},
               open(os.path.join(work_dir, "build-report.json"), "w"), indent=2)
     size = os.path.getsize(out_path) / 1e6
     print(f"[build] {out_path} built from snapshot {os.path.basename(snapshot)}: {counts}  ({size:.1f} MB)")
+    print(f"[build] classification enrichment: {class_rows}")
     return out_path
