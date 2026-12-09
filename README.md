@@ -66,7 +66,7 @@ WHERE src.name IN firsts
 RETURN [n IN reverse(nodes(path)) | coalesce(n.name, n.key)] AS trail LIMIT 10
 ```
 
-The pattern is anchored at the site and walks backwards; walking forwards from the paid business through a large exchange's accounts does not finish. (The tool also accepts the site's declared owner and manager as trail ends.)
+The pattern is anchored at the site and walks backwards; walking forwards from the paid business through a large exchange's accounts does not finish. The tool also accepts the site's declared owner and manager as trail ends. On the largest sites, enumerating every 2-hop path exceeds Relate's 256 MB expression limit, so the counts are computed as two aggregated hops (sets of businesses, same result where both run) and those sites show 1-hop example trails.
 
 ## Setup and run
 
@@ -80,6 +80,7 @@ python3 -m venv .venv && .venv/bin/pip install -e .
 .venv/bin/daylight top-causes                 # root-cause roll-up
 .venv/bin/daylight chains cnn.com             # money trails back to the site
 .venv/bin/daylight viz bbc.co.uk --out bbc.html   # self-contained HTML view (no external scripts)
+.venv/bin/daylight top-causes --anonymise      # companies shown as Company A, B, ... (used for the video)
 ```
 
 **Use it from an AI agent (MCP).** Open this folder in Claude Code: [`.mcp.json`](.mcp.json) registers the read-only `daylight` MCP server (`daylight serve-mcp`). Tools:
@@ -93,7 +94,7 @@ python3 -m venv .venv && .venv/bin/pip install -e .
 | `reverse_claims(site)` | Exchange accounts paying the site that its `ads.txt` doesn't list |
 | `graph_stats()` | Coverage and class counts |
 
-For ad-hoc Cypher you can also run Relate's own MCP server on the same file: `relate serve -d data/daylight.rl --mcp stdio --read-only`. The agent (Claude Code, or any MCP client) uses its own model and key; Daylight itself calls no LLM.
+For ad-hoc Cypher you can also run Relate's own MCP server on the same file (tools `read_cypher` and `get_schema`; needs the `relate` CLI): `relate serve -d data/daylight.rl --mcp stdio --read-only`. The agent (Claude Code, or any MCP client) uses its own model and key; Daylight itself calls no LLM.
 
 **Rebuild from the snapshot (optional, offline):** needs the `relate` CLI 1.5.0 ([install](https://relatedb.ai)). `daylight build` imports the snapshot, classifies every `DIRECT` line, and compacts the store (about 16 minutes and 4.5 GB RAM on a laptop). **Re-crawl (optional, online):** `daylight crawl` fetches fresh files (~20 minutes) into a new dated snapshot.
 
@@ -109,6 +110,7 @@ For ad-hoc Cypher you can also run Relate's own MCP server on the same file: `re
 | `data/snapshot/2026-12-08/` | Normalised crawl snapshot the store is built from (gzipped JSONL + `manifest.json` with list ID, user agent and counts) |
 | `rules/known_patterns.yaml` | Documented platform patterns, each with the primary-source quote that justifies it |
 | `validation/` | The stratified validation sample, its labels and the score report |
+| `results/money_trails.json` | Money-trail coverage per site and in total (`scripts/trail_coverage.py`, ~5 min) |
 | `src/daylight/` | Crawler, parsers, builder, classifier, queries, MCP server, HTML view |
 
 ## What it finds (snapshot 2026-12-08)
@@ -132,6 +134,7 @@ What the graph shows:
 2. **Missing seller IDs: 46.0% of checkable `DIRECT` lines, or 31.2% excluding Google.** Half of all missing IDs are Google `pub-` IDs; the rest is in line with the quarter-to-a-third reported by earlier studies.
 3. **One missing ID, hundreds of sites.** The most widely shared missing ID is declared `DIRECT` by 384 different sites, and 15 such IDs each appear on 166 or more sites. That pattern (probably one sales house's account, copied into many files) is invisible to a per-file validator and is a single aggregation in the graph.
 4. **Root causes are a long tail.** 109,518 lines are declared `DIRECT` but paid to an intermediary. The 15 largest paid businesses account for 42.1% of them, but Google Open Bidding alone is 18.9%; the next 14 businesses together are 23.2%. Outside Google, no single company explains much of the problem. `daylight top-causes` lists them with publisher and exchange counts.
+5. **Money trails back to the site.** For each intermediary-paid `DIRECT` line, Daylight checks whether the paid business pays the site (or its declared owner/manager) back through its own exchange, within two hops (`scripts/trail_coverage.py`, results in `results/money_trails.json`). 91.4% of Google Open Bidding lines close the loop (Google's own account pays the site), which the graph shows independently of the documented rule. For `vendor_declared_direct` lines it is 19.9% (17,682 lines: 11,778 in one hop, 5,904 in two): for those, the records show a route by which the money can reach the site; for the other 80%, they show none. 1,637 of the 1,915 sites with such lines have at least one closed trail. A trail is a route the public records allow, not an observed transaction.
 
 ### Validation
 

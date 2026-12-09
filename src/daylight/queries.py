@@ -426,6 +426,56 @@ def top_root_causes(
     }
 
 
+def _trail_match(depth: int) -> str:
+    """MATCH clauses binding `p` (the site) and `src`: a business paid by an exchange for one of the site's
+    lines that pays the site (or its declared owner/manager) back through its own exchange, in 1..depth hops.
+    Anchored at the site's own domain and walking backwards so the expansion stays small."""
+    return f"""
+    MATCH (p:Publisher {{name: $site}})-[:DECLARES]->(a0:Account)-[:PAID_TO]->(d0:Domain)
+    WHERE a0.seller_type IN ['INTERMEDIARY', 'BOTH'] AND d0.reg <> p.reg
+    WITH p, collect(DISTINCT d0.name) AS firsts
+    OPTIONAL MATCH (p)-[:OWNED_BY|MANAGED_BY]->(o:Domain)
+    WITH p, firsts, [p.reg] + collect(DISTINCT o.reg) AS regs
+    MATCH (t:Domain) WHERE t.reg IN regs
+    MATCH path = (t)((y:Domain)<-[:PAID_TO]-(a:Account)-[:ON]->(:AdSystem)<-[:RUNS]-(x:Domain)
+                 WHERE x.reg <> y.reg){{1,{depth}}}(src:Domain)
+    WHERE src.name IN firsts
+    """
+
+
+_CLOSED_TRAILS = """
+MATCH (p:Publisher {name: $site})-[:DECLARES]->(a0:Account)-[:PAID_TO]->(d0:Domain)
+WHERE a0.seller_type IN ['INTERMEDIARY', 'BOTH'] AND d0.reg <> p.reg
+WITH p, collect(DISTINCT d0.name) AS firsts
+OPTIONAL MATCH (p)-[:OWNED_BY|MANAGED_BY]->(o:Domain)
+WITH p, firsts, [p.reg] + collect(DISTINCT o.reg) AS regs
+MATCH (t:Domain) WHERE t.reg IN regs
+MATCH (t)<-[:PAID_TO]-(:Account)-[:ON]->(:AdSystem)<-[:RUNS]-(x1:Domain) WHERE x1.reg <> t.reg
+WITH firsts, collect(DISTINCT x1) AS hop1
+UNWIND hop1 AS x1
+OPTIONAL MATCH (x1)<-[:PAID_TO]-(:Account)-[:ON]->(:AdSystem)<-[:RUNS]-(x2:Domain)
+WHERE $depth >= 2 AND x2.reg <> x1.reg AND x2.name IN firsts
+WITH firsts, hop1, collect(DISTINCT x2.name) AS hop2
+RETURN [x IN hop1 WHERE x.name IN firsts | x.name] AS one, hop2 AS two
+"""
+
+
+def closed_trail_businesses(db: relate.Connection, site_name: str, max_depth: int = 2) -> dict[str, int]:
+    """{paid business: fewest hops} for every business with a money trail back to the site.
+
+    Same trails as the quantified path pattern in `_trail_match`, but computed as two aggregated hops
+    (sets of businesses, not individual paths), so it stays fast on the largest sites where enumerating
+    every 2-hop path exceeds Relate's 256 MB expression limit.
+    """
+    depth = max(1, min(int(max_depth), 2))
+    rows = db.execute(_CLOSED_TRAILS, {"site": site_name, "depth": depth}).fetchall()
+    if not rows:
+        return {}
+    out = {n: 2 for n in rows[0]["two"]}
+    out.update({n: 1 for n in rows[0]["one"]})
+    return out
+
+
 def resale_chain(db: relate.Connection, site: str, max_depth: int = 2, limit: int = 25) -> dict[str, Any]:
     """Money trails that close back to the site.
 
@@ -443,18 +493,8 @@ def resale_chain(db: relate.Connection, site: str, max_depth: int = 2, limit: in
 
     depth = max(1, min(int(max_depth), 2))  # depth 3 exceeds Relate's 256 MB expression limit on large sites
     name = pub["name"]
-    trail_match = f"""
-    MATCH (p:Publisher {{name: $site}})-[:DECLARES]->(a0:Account)-[:PAID_TO]->(d0:Domain)
-    WHERE a0.seller_type IN ['INTERMEDIARY', 'BOTH'] AND d0.reg <> p.reg
-    WITH p, collect(DISTINCT d0.name) AS firsts
-    OPTIONAL MATCH (p)-[:OWNED_BY|MANAGED_BY]->(o:Domain)
-    WITH p, firsts, [p.reg] + collect(DISTINCT o.reg) AS regs
-    MATCH (t:Domain) WHERE t.reg IN regs
-    MATCH path = (t)((y:Domain)<-[:PAID_TO]-(a:Account)-[:ON]->(:AdSystem)<-[:RUNS]-(x:Domain)
-                 WHERE x.reg <> y.reg){{1,{depth}}}(src:Domain)
-    WHERE src.name IN firsts
-    """
-    q = trail_match + """
+    shown_depth = depth
+    q_tail = """
     WITH p, src, path, length(path) / 3 AS hops
     ORDER BY hops, src.name
     LIMIT $limit
@@ -462,8 +502,14 @@ def resale_chain(db: relate.Connection, site: str, max_depth: int = 2, limit: in
            [n IN reverse(nodes(path)) | coalesce(n.name, n.key)] AS nodes,
            EXISTS { (p)-[:DECLARES]->(fa:Account) WHERE fa = nodes(path)[1] } AS last_account_in_site_ads_txt
     """
-    rows = db.execute(q, {"site": name, "limit": limit}).fetchall()
-    closed = db.execute(trail_match + " RETURN count(DISTINCT src) AS n", {"site": name}).fetchall()[0]["n"]
+    try:
+        rows = db.execute(_trail_match(depth) + q_tail, {"site": name, "limit": limit}).fetchall()
+    except relate.DataError:
+        # The largest sites exceed Relate's 256 MB expression limit when every 2-hop path is enumerated;
+        # show 1-hop trails for them (the closed-trail count below still covers 2 hops).
+        shown_depth = 1
+        rows = db.execute(_trail_match(1) + q_tail, {"site": name, "limit": limit}).fetchall()
+    closed = len(closed_trail_businesses(db, name, max_depth=depth))
 
     trails = []
     for r in rows:
@@ -492,6 +538,7 @@ def resale_chain(db: relate.Connection, site: str, max_depth: int = 2, limit: in
         "site": name,
         "found": True,
         "max_depth": depth,
+        "trails_shown_max_hops": shown_depth,
         "paid_intermediaries": summary["paid_intermediaries"],
         "paid_intermediaries_running_an_exchange": summary["run_an_exchange"],
         "paid_intermediaries_with_closed_trail": closed,

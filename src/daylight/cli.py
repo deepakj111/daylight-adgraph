@@ -27,6 +27,7 @@ def main(argv: list[str] | None = None) -> None:
     ex = sub.add_parser("explain", help="Explain a publisher's DIRECT ads.txt declarations with evidence paths")
     ex.add_argument("site", help="Publisher domain (e.g. cnn.com)")
     ex.add_argument("--db", default="data/daylight.rl")
+    ex.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
     ex.add_argument("--limit", type=int, default=25)
     ex.add_argument("--include-clean", action="store_true")
 
@@ -34,21 +35,25 @@ def main(argv: list[str] | None = None) -> None:
     vp.add_argument("site")
     vp.add_argument("schain", help="JSON array of {asi, sid, hp} hops")
     vp.add_argument("--db", default="data/daylight.rl")
+    vp.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
 
     tc = sub.add_parser("top-causes", help="Roll up non-clean DIRECT lines to controlling paid entities")
     tc.add_argument("--db", default="data/daylight.rl")
+    tc.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
     tc.add_argument("--limit", type=int, default=15)
     tc.add_argument("--include-known-patterns", action="store_true")
 
     ch = sub.add_parser("chains", help="Money trails from the businesses paid for a site's lines back to the site (1-2 hops)")
     ch.add_argument("site")
     ch.add_argument("--db", default="data/daylight.rl")
+    ch.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
     ch.add_argument("--max-depth", type=int, default=2, choices=[1, 2])
     ch.add_argument("--limit", type=int, default=20)
 
     rc = sub.add_parser("reverse-claims", help="Find sellers.json PUBLISHER entries paid to `site` not in its ads.txt")
     rc.add_argument("site")
     rc.add_argument("--db", default="data/daylight.rl")
+    rc.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
     rc.add_argument("--limit", type=int, default=25)
 
     st = sub.add_parser("stats", help="Print overall graph and classification statistics")
@@ -57,6 +62,7 @@ def main(argv: list[str] | None = None) -> None:
     vz = sub.add_parser("viz", help="Generate a static HTML money-map visualization for one publisher")
     vz.add_argument("site")
     vz.add_argument("--db", default="data/daylight.rl")
+    vz.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
     vz.add_argument("--out", default=None, help="Output HTML path (default: data/viz/<site>.html)")
     vz.add_argument("--limit", type=int, default=2000)
 
@@ -102,11 +108,17 @@ def main(argv: list[str] | None = None) -> None:
                 from .viz import write_domain_html
                 rep = explain_domain(db, a.site, limit=a.limit, include_clean=True, include_reverse_claims=True)
                 ch_res = resale_chain(db, a.site, max_depth=2, limit=12)
+                if a.anonymise:
+                    from .anonymise import Anonymiser
+                    rep, ch_res = Anonymiser().apply(rep, ch_res)
                 dest = a.out or f"data/viz/{rep.get('site', a.site)}.html"
                 path = write_domain_html(dest, rep, chains=ch_res)
                 out = {"site": rep.get("site"), "html": str(path), "counts": rep.get("counts")}
             else:
                 raise SystemExit(f"Unknown command: {a.cmd}")
+            if getattr(a, "anonymise", False) and a.cmd != "viz":
+                from .anonymise import Anonymiser
+                out = Anonymiser().apply(out)[0]
             print(json.dumps(out, indent=2))
         finally:
             db.close()
