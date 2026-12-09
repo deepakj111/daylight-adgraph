@@ -3,6 +3,11 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
+
+# Store used by the query commands: the full store, or set DAYLIGHT_DB=data/daylight-demo.rl for the small demo store.
+DB_DEFAULT = os.environ.get("DAYLIGHT_DB", "data/daylight.rl")
+DB_HELP = "Relate store to read (default: $DAYLIGHT_DB or data/daylight.rl; data/daylight-demo.rl is the small demo store)"
 
 
 def main(argv: list[str] | None = None) -> None:
@@ -19,14 +24,14 @@ def main(argv: list[str] | None = None) -> None:
 
     b = sub.add_parser("build", help="Build and classify the Relate graph (single .rl file) from a committed snapshot, offline")
     b.add_argument("--snapshot", default=None, help="Snapshot directory (default: latest under data/snapshot)")
-    b.add_argument("--db", default="data/daylight.rl")
+    b.add_argument("--db", default="data/daylight.rl", help="Output store path")
     b.add_argument("--work", default="data/build")
     b.add_argument("--relate", default="relate", help="Path to the relate CLI")
     b.add_argument("--rules", default=None, help="Path to known_patterns.yaml")
 
     ex = sub.add_parser("explain", help="Explain a publisher's DIRECT ads.txt declarations with evidence paths")
     ex.add_argument("site", help="Publisher domain (e.g. cnn.com)")
-    ex.add_argument("--db", default="data/daylight.rl")
+    ex.add_argument("--db", default=DB_DEFAULT, help=DB_HELP)
     ex.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
     ex.add_argument("--limit", type=int, default=25)
     ex.add_argument("--include-clean", action="store_true")
@@ -34,40 +39,40 @@ def main(argv: list[str] | None = None) -> None:
     vp = sub.add_parser("verify", help="Verify an OpenRTB schain JSON array for a publisher")
     vp.add_argument("site")
     vp.add_argument("schain", help="JSON array of {asi, sid, hp} hops")
-    vp.add_argument("--db", default="data/daylight.rl")
+    vp.add_argument("--db", default=DB_DEFAULT, help=DB_HELP)
     vp.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
 
     tc = sub.add_parser("top-causes", help="Roll up non-clean DIRECT lines to controlling paid entities")
-    tc.add_argument("--db", default="data/daylight.rl")
+    tc.add_argument("--db", default=DB_DEFAULT, help=DB_HELP)
     tc.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
     tc.add_argument("--limit", type=int, default=15)
     tc.add_argument("--include-known-patterns", action="store_true")
 
     ch = sub.add_parser("chains", help="Money trails from the businesses paid for a site's lines back to the site (1-2 hops)")
     ch.add_argument("site")
-    ch.add_argument("--db", default="data/daylight.rl")
+    ch.add_argument("--db", default=DB_DEFAULT, help=DB_HELP)
     ch.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
     ch.add_argument("--max-depth", type=int, default=2, choices=[1, 2])
     ch.add_argument("--limit", type=int, default=20)
 
     rc = sub.add_parser("reverse-claims", help="Find sellers.json PUBLISHER entries paid to `site` not in its ads.txt")
     rc.add_argument("site")
-    rc.add_argument("--db", default="data/daylight.rl")
+    rc.add_argument("--db", default=DB_DEFAULT, help=DB_HELP)
     rc.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
     rc.add_argument("--limit", type=int, default=25)
 
     st = sub.add_parser("stats", help="Print overall graph and classification statistics")
-    st.add_argument("--db", default="data/daylight.rl")
+    st.add_argument("--db", default=DB_DEFAULT, help=DB_HELP)
 
     vz = sub.add_parser("viz", help="Generate a static HTML money-map visualization for one publisher")
     vz.add_argument("site")
-    vz.add_argument("--db", default="data/daylight.rl")
+    vz.add_argument("--db", default=DB_DEFAULT, help=DB_HELP)
     vz.add_argument("--anonymise", action="store_true", help="Show companies other than the site/owner/manager/Google as Company A, B, ... (for recordings)")
     vz.add_argument("--out", default=None, help="Output HTML path (default: data/viz/<site>.html)")
     vz.add_argument("--limit", type=int, default=2000)
 
     ms = sub.add_parser("serve-mcp", help="Run the read-only Daylight MCP stdio server")
-    ms.add_argument("--db", default="data/daylight.rl")
+    ms.add_argument("--db", default=DB_DEFAULT, help=DB_HELP)
 
     a = p.parse_args(argv)
     if a.cmd == "crawl":

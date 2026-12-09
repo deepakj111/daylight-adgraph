@@ -96,6 +96,11 @@ def build(snapshot: str, out_path: str, work_dir: str, relate_bin: str = "relate
         dom(s["domain"])
 
     system_names = {d["system"] for d in decls} | {s["system"] for s in systems}
+    # A subset snapshot (scripts/make_demo_snapshot.py) lists every ad system named in the full crawl,
+    # so RUNS edges, and with them money trails, match the full store.
+    seen_path = os.path.join(snapshot, "ad_systems_seen.json")
+    if os.path.exists(seen_path):
+        system_names |= set(json.load(open(seen_path)))
     accounts: dict[str, dict] = {}
     def acct(system, sid):
         key = f"{system}|{sid}"

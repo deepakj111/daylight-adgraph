@@ -22,7 +22,7 @@ Daylight reports what public records say on the snapshot date, with evidence. It
 
 | | |
 |---|---|
-| **Mode** | **Single file** — `data/daylight.rl` (49 MB), committed to this repo |
+| **Mode** | **Single file** — `data/daylight.rl` (49 MB), committed to this repo, plus a 4 MB demo store `data/daylight-demo.rl` cut from the same snapshot |
 | **Why this mode** | Judges and users clone and query immediately: no server, ports, credentials or API key. The whole evidence graph is one portable artifact that every surface (CLI, HTML view, MCP server) opens **read-only**, so an agent can't alter the evidence. |
 | **Relate features used** | `relate import` (bulk CSV build: 2.56M relationships), embedded Python API (`relate-db==1.5.0`, read-only connections), Cypher 25 incl. quantified path patterns and `EXISTS {}` subqueries, indexes, write-back enrichment, `relate clone` (compaction), Relate's built-in MCP server alongside ours |
 | **What the graph models** | Websites, their declared owners and managers, exchange seller accounts, the businesses those accounts pay, and which paid businesses run exchanges themselves |
@@ -70,11 +70,23 @@ The pattern is anchored at the site and walks backwards; walking forwards from t
 
 ## Setup and run
 
-Requires Python 3.10+ (on Debian/Ubuntu also `python3-venv`) and about 2 GB of free RAM: Relate loads the whole graph into memory when it opens the store, which takes 5–10 s per command on a laptop (longer if the machine is swapping). Per-site queries then answer in well under a second; whole-graph roll-ups (`stats`, `top-causes`) take 10–20 s. The MCP server opens the store once, so only its first call pays the load time. **No API key is needed for anything below.**
+Requires Python 3.10+ (on Debian/Ubuntu also `python3-venv`). **No API key is needed for anything below.**
+
+**Quick try (demo store, about 10 seconds).** `data/daylight-demo.rl` (4 MB) holds 73 sites cut from the same snapshot: bbc.co.uk, cnn.com, a few other large news sites, and the validation-sample sites, so every class appears. It opens in under half a second with about 400 MB of RAM. Per-site answers (`explain`, `verify`, `chains`, `viz`) are identical to the full store for these sites, because they depend only on the site's own records and the exchanges' `sellers.json`; `stats`, `top-causes` and `reverse-claims` cover only the 73 sites.
 
 ```bash
 git clone https://github.com/deepakj111/daylight-adgraph && cd daylight-adgraph
 python3 -m venv .venv && .venv/bin/pip install -e .
+export DAYLIGHT_DB=data/daylight-demo.rl      # use the demo store for every command below
+.venv/bin/daylight explain bbc.co.uk          # one site's money map with evidence paths
+.venv/bin/daylight chains cnn.com             # money trails back to the site
+.venv/bin/daylight verify cnn.com '[{"asi":"152media.info","sid":"152M644","hp":1},{"asi":"teads.tv","sid":"21627","hp":1}]'
+```
+
+**Full store (all 2,516 sites, the numbers in this README).** Needs about 2 GB of free RAM: Relate loads the whole graph into memory when it opens the store, which takes 5–10 s per command on a laptop (longer if the machine is swapping). Per-site queries then answer in well under a second; whole-graph roll-ups (`stats`, `top-causes`) take 10–20 s. The MCP server opens the store once, so only its first call pays the load time.
+
+```bash
+unset DAYLIGHT_DB                             # back to the default, data/daylight.rl
 .venv/bin/daylight stats                      # coverage + class counts for the whole graph
 .venv/bin/daylight explain bbc.co.uk          # one site's money map with evidence paths
 .venv/bin/daylight top-causes                 # root-cause roll-up
@@ -83,7 +95,7 @@ python3 -m venv .venv && .venv/bin/pip install -e .
 .venv/bin/daylight top-causes --anonymise      # companies shown as Company A, B, ... (used for the video)
 ```
 
-**Use it from an AI agent (MCP).** Open this folder in Claude Code: [`.mcp.json`](.mcp.json) registers the read-only `daylight` MCP server (`daylight serve-mcp`). Tools:
+**Use it from an AI agent (MCP).** Open this folder in Claude Code: [`.mcp.json`](.mcp.json) registers the read-only `daylight` MCP server (`daylight serve-mcp`) on the full store; on a machine with little free RAM, change `data/daylight.rl` to `data/daylight-demo.rl` in that file. Tools:
 
 | Tool | What it answers |
 |---|---|
@@ -96,7 +108,7 @@ python3 -m venv .venv && .venv/bin/pip install -e .
 
 For ad-hoc Cypher you can also run Relate's own MCP server on the same file (tools `read_cypher` and `get_schema`; needs the `relate` CLI): `relate serve -d data/daylight.rl --mcp stdio --read-only`. The agent (Claude Code, or any MCP client) uses its own model and key; Daylight itself calls no LLM.
 
-**Rebuild from the snapshot (optional, offline):** needs the `relate` CLI 1.5.0 ([install](https://relatedb.ai)). `daylight build` imports the snapshot, classifies every `DIRECT` line, and compacts the store (about 16 minutes and 4.5 GB RAM on a laptop). **Re-crawl (optional, online):** `daylight crawl` fetches fresh files (~20 minutes) into a new dated snapshot.
+**Rebuild from the snapshot (optional, offline):** needs the `relate` CLI 1.5.0 ([install](https://relatedb.ai)). `daylight build` imports the snapshot, classifies every `DIRECT` line, and compacts the store (about 16 minutes and 4.5 GB RAM on a laptop). The demo store rebuilds in about 5 seconds: `python scripts/make_demo_snapshot.py && daylight build --snapshot data/demo/snapshot/2026-12-08 --db data/daylight-demo.rl --work data/build/demo`. **Re-crawl (optional, online):** `daylight crawl` fetches fresh files (~20 minutes) into a new dated snapshot.
 
 ```bash
 .venv/bin/pip install -e '.[dev]' && .venv/bin/python -m pytest -q   # tests build a small golden graph (needs the relate CLI)
@@ -107,7 +119,9 @@ For ad-hoc Cypher you can also run Relate's own MCP server on the same file (too
 | Path | Contents |
 |---|---|
 | `data/daylight.rl` | The Relate store (single file, read-only in use) |
+| `data/daylight-demo.rl` | Demo store: 73 sites from the same snapshot (4 MB), for a quick try |
 | `data/snapshot/2026-12-08/` | Normalised crawl snapshot the store is built from (gzipped JSONL + `manifest.json` with list ID, user agent and counts) |
+| `data/demo/snapshot/2026-12-08/` | The demo store's subset of that snapshot (`scripts/make_demo_snapshot.py`; the manifest lists its sites) |
 | `rules/known_patterns.yaml` | Documented platform patterns, each with the primary-source quote that justifies it |
 | `validation/` | The stratified validation sample, both labellers' labels and the score report |
 | `results/money_trails.json` | Money-trail coverage per site and in total (`scripts/trail_coverage.py`, ~5 min) |
