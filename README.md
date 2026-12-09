@@ -109,7 +109,7 @@ For ad-hoc Cypher you can also run Relate's own MCP server on the same file (too
 | `data/daylight.rl` | The Relate store (single file, read-only in use) |
 | `data/snapshot/2026-12-08/` | Normalised crawl snapshot the store is built from (gzipped JSONL + `manifest.json` with list ID, user agent and counts) |
 | `rules/known_patterns.yaml` | Documented platform patterns, each with the primary-source quote that justifies it |
-| `validation/` | The stratified validation sample, its labels and the score report |
+| `validation/` | The stratified validation sample, both labellers' labels and the score report |
 | `results/money_trails.json` | Money-trail coverage per site and in total (`scripts/trail_coverage.py`, ~5 min) |
 | `src/daylight/` | Crawler, parsers, builder, classifier, queries, MCP server, HTML view |
 
@@ -148,6 +148,16 @@ What the graph shows:
 | Per-class precision | 100% for every class except `unexplained`: 11 / 15 |
 | Disagreements | All 4 are lines Daylight calls `unexplained` where the labeller recognised a sister company that the site does not declare as owner or manager (e.g. a publisher group's `.com` vs `.es` domain) |
 
+**Second, independent labeller.** A Claude Code sub-agent (Claude Opus 5.5) relabelled all 120 rows from a copy of the evidence with Gemini's labels, the notes and Daylight's predictions removed. It was not allowed to open the repository. It was given the eight class definitions in rule order, and asked to give the literal-rule label plus an optional `alt_label` where a human might judge differently (`validation/labels_second_pass.json`, compared by `scripts/compare_labellers.py`):
+
+| | Result |
+|---|---|
+| Second pass vs Gemini | 116 / 120 (Cohen's κ = 0.96) |
+| Second pass vs Daylight | 120 / 120 |
+| Where the labellers differ | The same 4 sister-company rows. The second pass labelled them `unexplained` by the literal rule and set `alt_label` to Gemini's owner/manager label |
+
+This shows that the code applies the written rules as a reader would on this sample. It does not show that the rules are right: both labellers are AI models, and the second one was given the same rules that Daylight implements. The open question is the sister-company call, which the Limitations below describe.
+
 The sample is stratified, so 96.7% is not a population accuracy. Weighted by each class's share of all `DIRECT` lines, the same per-class results give about 98%, but with 15 rows per class that estimate is rough. `known_pattern` has only 3 rows after the relabel, too few to measure.
 
 ## Limitations
@@ -176,6 +186,7 @@ Built during the Relate by Neo4j Hackathon with substantial AI assistance, discl
 
 - **Claude Code (Claude Opus 5.5)** — research and idea review, crawler, parsers, graph builder, review and correction of the classification rules, documentation.
 - **Google Antigravity (Gemini)** — implementation of the classifier, query layer, MCP server, HTML view and tests, from the project plan; first draft of this README; first-pass validation labels (see Validation).
+- **Claude Code sub-agent (Claude Opus 5.5)** — independent second-pass validation labels, made blind to the first-pass labels and to Daylight's predictions (see Validation).
 
 Every number in this README is produced by code in this repository from the committed snapshot (`daylight stats`, `daylight top-causes`, `scripts/validate_sample.py score`).
 

@@ -1,0 +1,722 @@
+[
+ {
+  "id": 1,
+  "label": "known_pattern",
+  "alt_label": null,
+  "reason": "google.com INTERMEDIARY seat named 'Freestar LLC (via EB)'."
+ },
+ {
+  "id": 2,
+  "label": "unexplained",
+  "alt_label": "owner_explained",
+  "reason": "PUBLISHER domain epi.es not declared (OWNERDOMAIN=prensaiberica.es); epi.es is Editorial Prensa Iberica, the same group."
+ },
+ {
+  "id": 3,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain delfi.ee matches site delfi.ee."
+ },
+ {
+  "id": 4,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain playwire.com (Both) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 5,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "lijit.com sellers.json fetched but has no entry for 244287-eb."
+ },
+ {
+  "id": 6,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for videoffy.com not fetched/usable (no cache)."
+ },
+ {
+  "id": 7,
+  "label": "unexplained",
+  "alt_label": null,
+  "reason": "PUBLISHER domain spolecznosci.pl; no OWNERDOMAIN, managers are yieldbird.com/tri-table.com."
+ },
+ {
+  "id": 8,
+  "label": "unexplained",
+  "alt_label": null,
+  "reason": "PUBLISHER domain valueimpression.com; OWNERDOMAIN is mediacapital.pt, no manager."
+ },
+ {
+  "id": 9,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain pubfuture.com (PUBLISHER) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 10,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain voxmedia.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 11,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is Insticator (insticator.com, BOTH), not declared as owner/manager."
+ },
+ {
+  "id": 12,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain ziffdavis.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 13,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for vizio.com not fetched/usable (no cache)."
+ },
+ {
+  "id": 14,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is Venatus Media Limited (hb.vntsm.com, INTERMEDIARY), not declared as owner/manager."
+ },
+ {
+  "id": 15,
+  "label": "unexplained",
+  "alt_label": "owner_explained",
+  "reason": "PUBLISHER domain ign.com not declared (OWNERDOMAIN=ziffdavis.com); IGN is a Ziff Davis brand."
+ },
+ {
+  "id": 16,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain indiatimes.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 17,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is NM Server-Side (admagnetix.io, BOTH), not declared as owner/manager."
+ },
+ {
+  "id": 18,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for adtech-digital.com not fetched/usable (no cache)."
+ },
+ {
+  "id": 19,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain funkedigital.de matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 20,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is Insticator Inc. (dba The COOL Company) (insticator.com, INTERMEDIARY), not declared as owner/manager."
+ },
+ {
+  "id": 21,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain cafemedia.com (BOTH) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 22,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain apartmenttherapy.com matches site apartmenttherapy.com."
+ },
+ {
+  "id": 23,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "indexexchange.com sellers.json fetched but has no entry for 186407."
+ },
+ {
+  "id": 24,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is WebAds NL (webads.eu, BOTH), not declared as owner/manager."
+ },
+ {
+  "id": 25,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-6275350146434873."
+ },
+ {
+  "id": 26,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-8965144019606894."
+ },
+ {
+  "id": 27,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "e-planning.net sellers.json fetched but has no entry for 6dd3463134c6ef9b."
+ },
+ {
+  "id": 28,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "lijit.com sellers.json fetched but has no entry for 581084-eb."
+ },
+ {
+  "id": 29,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for zippormedia.com not fetched/usable (no cache)."
+ },
+ {
+  "id": 30,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for yango-ads.com not fetched/usable (no cache)."
+ },
+ {
+  "id": 31,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain apartmenttherapy.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 32,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "taboola.com sellers.json fetched but has no entry for 1368794."
+ },
+ {
+  "id": 33,
+  "label": "unexplained",
+  "alt_label": "manager_explained",
+  "reason": "PUBLISHER domain freestar.io vs declared MANAGERDOMAIN=freestar.com; same company (Freestar), different TLD."
+ },
+ {
+  "id": 34,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain raptive.com matches site raptive.com."
+ },
+ {
+  "id": 35,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain refinery89.com (PUBLISHER) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 36,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is Bidgency (bidgx.com, INTERMEDIARY), not declared as owner/manager."
+ },
+ {
+  "id": 37,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain pixiv.co.jp matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 38,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "onetag.com sellers.json fetched but has no entry for 7f799d40d2e02a0."
+ },
+ {
+  "id": 39,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain tribpub.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 40,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain taboolanews.com matches site taboolanews.com."
+ },
+ {
+  "id": 41,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain aditude.io (INTERMEDIARY) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 42,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain aditude.io (PUBLISHER) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 43,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "indexexchange.com sellers.json fetched but has no entry for 183983."
+ },
+ {
+  "id": 44,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for motionspots.com not fetched/usable (no cache)."
+ },
+ {
+  "id": 45,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "onetag.com sellers.json fetched but has no entry for 82e44d118b79600."
+ },
+ {
+  "id": 46,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain impress.co.jp matches site impress.co.jp."
+ },
+ {
+  "id": 47,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is VLN Servicios de Publicidad Integrales, S.I. (sunmedia.tv, INTERMEDIARY), not declared as owner/manager."
+ },
+ {
+  "id": 48,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for escalax.io not fetched/usable (no cache)."
+ },
+ {
+  "id": 49,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "criteo.com sellers.json unusable: cross_domain_redirect to themediagrid.com."
+ },
+ {
+  "id": 50,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain gulfnews.com matches site gulfnews.com."
+ },
+ {
+  "id": 51,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain yieldlove.com (PUBLISHER) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 52,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-4480984600091554."
+ },
+ {
+  "id": 53,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain thehindu.com matches site thehindu.com."
+ },
+ {
+  "id": 54,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain paramount.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 55,
+  "label": "unexplained",
+  "alt_label": null,
+  "reason": "PUBLISHER domain pixfuture.com; not in OWNERDOMAIN oneindia.com or managers digiadglobal/copper6/carliba."
+ },
+ {
+  "id": 56,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for adbro.me not fetched/usable (no cache)."
+ },
+ {
+  "id": 57,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-1136328025164892."
+ },
+ {
+  "id": 58,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-5628538107279011."
+ },
+ {
+  "id": 59,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain bendingspoons.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 60,
+  "label": "unexplained",
+  "alt_label": null,
+  "reason": "PUBLISHER domain nextmillennium.io; not among declared owners or managers."
+ },
+ {
+  "id": 61,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain Dish.com matches site dish.com."
+ },
+ {
+  "id": 62,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "lijit.com sellers.json fetched but has no entry for 396247-eb."
+ },
+ {
+  "id": 63,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain vidcrunch.com (PUBLISHER) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 64,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain adpushup.com (BOTH) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 65,
+  "label": "unexplained",
+  "alt_label": null,
+  "reason": "PUBLISHER domain adasta.it; owner gruppomondadori.it, manager piemmemedia.it."
+ },
+ {
+  "id": 66,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "lijit.com sellers.json fetched but has no entry for 338850-eb."
+ },
+ {
+  "id": 67,
+  "label": "known_pattern",
+  "alt_label": null,
+  "reason": "google.com INTERMEDIARY seat named 'Bell Media CA - OB (via EB)'."
+ },
+ {
+  "id": 68,
+  "label": "unexplained",
+  "alt_label": null,
+  "reason": "PUBLISHER domain adpushup.com; only freestar.com is declared as manager."
+ },
+ {
+  "id": 69,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain livesport.eu matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 70,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is StartApp Inc. (startapp.com, INTERMEDIARY), not declared as owner/manager."
+ },
+ {
+  "id": 71,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain footballco.com (both) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 72,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain crunchyroll.com matches site crunchyroll.com."
+ },
+ {
+  "id": 73,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for triplelift.com not fetched/usable (HTTPError:HTTP Error 403: Forbidden)."
+ },
+ {
+  "id": 74,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain rmcbfm-ads.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 75,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is Yieldlove GmbH (yieldlove.com, BOTH), not declared as owner/manager."
+ },
+ {
+  "id": 76,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for adsolut.in not fetched/usable (no cache)."
+ },
+ {
+  "id": 77,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain suntimes.com matches site suntimes.com."
+ },
+ {
+  "id": 78,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-5976717503958281."
+ },
+ {
+  "id": 79,
+  "label": "unexplained",
+  "alt_label": null,
+  "reason": "PUBLISHER domain anymanager.io; gcash.com declares no manager."
+ },
+ {
+  "id": 80,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-4813831155453983."
+ },
+ {
+  "id": 81,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain playwire.com (INTERMEDIARY) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 82,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "improvedigital.com sellers.json fetched but has no entry for 1888."
+ },
+ {
+  "id": 83,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain xumo.com (PUBLISHER) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 84,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "axonix.com sellers.json fetched but has no entry for 56222."
+ },
+ {
+  "id": 85,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain venatus.com (INTERMEDIARY) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 86,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "adswizz.com entry 547_179 is listed but has no domain."
+ },
+ {
+  "id": 87,
+  "label": "unexplained",
+  "alt_label": null,
+  "reason": "PUBLISHER domain wpartner.pl; azet.sk declares no owner or manager."
+ },
+ {
+  "id": 88,
+  "label": "unexplained",
+  "alt_label": null,
+  "reason": "PUBLISHER domain adtech-digital.ru; owner is thairath.co.th, no manager."
+ },
+ {
+  "id": 89,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain directv.com matches site directv.com."
+ },
+ {
+  "id": 90,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is Blockthrough (blockthrough.com, INTERMEDIARY), not declared as owner/manager."
+ },
+ {
+  "id": 91,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain freestar.com (INTERMEDIARY) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 92,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is Auth Consulting Limited (shinka.io, INTERMEDIARY), not declared as owner/manager."
+ },
+ {
+  "id": 93,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-9670521963222829."
+ },
+ {
+  "id": 94,
+  "label": "unexplained",
+  "alt_label": null,
+  "reason": "PUBLISHER domain apexflowsdk.com; owner timesofisrael.com, manager ascendeum.com."
+ },
+ {
+  "id": 95,
+  "label": "known_pattern",
+  "alt_label": null,
+  "reason": "google.com INTERMEDIARY with comment 'Andbeyond Media - Exchange Bidding'."
+ },
+ {
+  "id": 96,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-7660690756721881."
+ },
+ {
+  "id": 97,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain thediplomat.com matches site thediplomat.com."
+ },
+ {
+  "id": 98,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "smartadserver.com sellers.json fetched but has no entry for 4071."
+ },
+ {
+  "id": 99,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for adtarget.com.tr not fetched/usable (no cache)."
+ },
+ {
+  "id": 100,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "e-planning.net sellers.json fetched but has no entry for f79fe03e990301be."
+ },
+ {
+  "id": 101,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain disney.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 102,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "inmobi.com sellers.json fetched but has no entry for 67009bc158b64a31ab1cef04bfd2e9e3."
+ },
+ {
+  "id": 103,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain fandom.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 104,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain setn.com matches site setn.com."
+ },
+ {
+  "id": 105,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain funda.nl matches site funda.nl."
+ },
+ {
+  "id": 106,
+  "label": "unexplained",
+  "alt_label": "owner_explained",
+  "reason": "PUBLISHER domain unidadeditorial.com vs OWNERDOMAIN=unidadeditorial.es; same company, different TLD."
+ },
+ {
+  "id": 107,
+  "label": "clean",
+  "alt_label": null,
+  "reason": "Seller domain theguardian.com matches site theguardian.com."
+ },
+ {
+  "id": 108,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is walletcircle.co (walletcircle.co, INTERMEDIARY), not declared as owner/manager."
+ },
+ {
+  "id": 109,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is Yandex SSP (yandex.com, INTERMEDIARY), not declared as owner/manager."
+ },
+ {
+  "id": 110,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain stackoverflow.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 111,
+  "label": "owner_explained",
+  "alt_label": null,
+  "reason": "Seller domain futureplc.com matches declared OWNERDOMAIN."
+ },
+ {
+  "id": 112,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-4321396069039181."
+ },
+ {
+  "id": 113,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-1909321024162963."
+ },
+ {
+  "id": 114,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for audioboost.com not fetched/usable (no cache)."
+ },
+ {
+  "id": 115,
+  "label": "cant_check",
+  "alt_label": null,
+  "reason": "sellers.json for triplelift.com not fetched/usable (HTTPError:HTTP Error 403: Forbidden)."
+ },
+ {
+  "id": 116,
+  "label": "id_missing",
+  "alt_label": null,
+  "reason": "google.com sellers.json fetched but has no entry for pub-9231157422159218."
+ },
+ {
+  "id": 117,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is Adtarget Medya AS (adtarget.com.tr, INTERMEDIARY), not declared as owner/manager."
+ },
+ {
+  "id": 118,
+  "label": "unexplained",
+  "alt_label": null,
+  "reason": "PUBLISHER domain vdo.ai; only vuukle.com is declared as manager."
+ },
+ {
+  "id": 119,
+  "label": "manager_explained",
+  "alt_label": null,
+  "reason": "Seller domain mediavine.com (INTERMEDIARY) matches declared MANAGERDOMAIN."
+ },
+ {
+  "id": 120,
+  "label": "vendor_declared_direct",
+  "alt_label": null,
+  "reason": "Seller is AppendAd Ltd (DBA FirstImpression.io) (firstimpression.io, intermediary), not declared as owner/manager."
+ }
+]
