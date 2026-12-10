@@ -24,6 +24,11 @@ _SEVERITY = {
 
 def open_db(db_path: str | Path = "data/daylight.rl", timeout_secs: float = 60.0) -> relate.Connection:
     """Open a Relate store in read-only mode."""
+    if not Path(db_path).exists():
+        raise FileNotFoundError(
+            f"Relate store not found: {db_path}. Run from the repo folder, or pass --db / set DAYLIGHT_DB "
+            "to the store's path (data/daylight.rl, or data/daylight-demo.rl for the small demo store)."
+        )
     conn = relate.connect(str(db_path), read_only=True)
     try:
         conn.statement_timeout = timeout_secs
@@ -137,12 +142,14 @@ def explain_domain(
         {where_clause}
         OPTIONAL MATCH (a)-[:PAID_TO]->(paid:Domain)
         OPTIONAL MATCH (p)-[:OWNED_BY]->(o:Domain) WHERE paid IS NOT NULL AND o.reg = paid.reg
+        WITH p, d, a, s, paid, min(o.name) AS owner_domain
         OPTIONAL MATCH (p)-[:MANAGED_BY]->(m:Domain) WHERE paid IS NOT NULL AND m.reg = paid.reg
+        WITH d, a, s, paid, owner_domain, min(m.name) AS manager_domain
         RETURN a.system AS system, a.seller_id AS seller_id, d.file AS file, d.cert_id AS cert_id,
                coalesce(d.class, 'unclassified') AS class, d.pattern AS pattern,
                a.listed AS listed, a.seller_type AS seller_type, a.seller_name AS seller_name,
                a.confidential AS confidential, s.available AS available, s.unavailable_reason AS unavailable_reason,
-               paid.name AS paid_domain, o.name AS owner_domain, m.name AS manager_domain
+               paid.name AS paid_domain, owner_domain, manager_domain
         """,
         {"n": name},
     ).fetchall()
@@ -549,17 +556,24 @@ def resale_chain(db: relate.Connection, site: str, max_depth: int = 2, limit: in
 
 
 def reverse_claims(db: relate.Connection, site: str, limit: int = 50) -> dict[str, Any]:
-    """Find PUBLISHER/BOTH accounts in sellers.json paid to `site` that `site` does not declare."""
+    """Find PUBLISHER/BOTH accounts in sellers.json paid to `site` that `site` does not declare.
+
+    Some exchanges serve one sellers.json under two names (e.g. xandr.com and appnexus.com). An account counts as
+    declared when the site declares the same seller ID, paid to the same domain, on a system whose sellers.json
+    has the same seller count (in the snapshot, these twins serve byte-identical files).
+    """
     pub = _resolve_publisher(db, site)
     reg = pub["reg"] if pub else registrable_domain(norm_domain(site))
     name = pub["name"] if pub else norm_domain(site)
 
     rows = db.execute(
         """
-        MATCH (a:Account)-[:PAID_TO]->(d:Domain {reg: $reg})
+        MATCH (s:AdSystem)<-[:ON]-(a:Account)-[:PAID_TO]->(d:Domain {reg: $reg})
         WHERE a.listed = true AND NOT coalesce(a.confidential, false)
           AND a.seller_type IN ['PUBLISHER', 'BOTH']
           AND NOT EXISTS { (:Publisher {reg: $reg})-[:DECLARES]->(a) }
+          AND NOT EXISTS { (:Publisher {reg: $reg})-[:DECLARES]->(a2:Account {seller_id: a.seller_id})-[:PAID_TO]->(d),
+                                 (a2)-[:ON]->(s2:AdSystem) WHERE s2.sellers_total = s.sellers_total }
         RETURN a.system AS system, a.seller_id AS seller_id, a.seller_type AS seller_type,
                d.name AS paid_domain
         ORDER BY system, seller_id
@@ -577,10 +591,12 @@ def reverse_claims(db: relate.Connection, site: str, limit: int = 50) -> dict[st
     ]
     cnt_row = db.execute(
         """
-        MATCH (a:Account)-[:PAID_TO]->(d:Domain {reg: $reg})
+        MATCH (s:AdSystem)<-[:ON]-(a:Account)-[:PAID_TO]->(d:Domain {reg: $reg})
         WHERE a.listed = true AND NOT coalesce(a.confidential, false)
           AND a.seller_type IN ['PUBLISHER', 'BOTH']
           AND NOT EXISTS { (:Publisher {reg: $reg})-[:DECLARES]->(a) }
+          AND NOT EXISTS { (:Publisher {reg: $reg})-[:DECLARES]->(a2:Account {seller_id: a.seller_id})-[:PAID_TO]->(d),
+                                 (a2)-[:ON]->(s2:AdSystem) WHERE s2.sellers_total = s.sellers_total }
         RETURN count(*) AS n
         """,
         {"reg": reg},

@@ -95,7 +95,10 @@ def main(argv: list[str] | None = None) -> None:
             verify_path,
         )
 
-        db = open_db(a.db)
+        try:
+            db = open_db(a.db)
+        except FileNotFoundError as e:
+            p.exit(2, f"daylight: {e}\n")
         try:
             if a.cmd == "explain":
                 out = explain_domain(db, a.site, limit=a.limit, include_clean=a.include_clean)

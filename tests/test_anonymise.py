@@ -37,3 +37,20 @@ def test_anonymiser_hides_intermediaries_but_keeps_site_owner_and_google():
     acct = tr["trails"][0]["steps"][0]["account"]
     assert acct != rep["lines"][1]["system"] + "|" + rep["lines"][1]["seller_id"]
     assert f"account {acct} -PAID_TO->" in tr["trails"][0]["evidence"][0]
+
+
+def test_anonymiser_keeps_managers_given_as_dicts():
+    # explain_domain returns managers as {"domain", "country"} dicts (a site may list one per country).
+    report = {
+        "site": "news-b.com",
+        "owners": [],
+        "managers": [{"domain": "salesco.com", "country": "US"}, {"domain": "salesco.com", "country": "GB"}],
+        "lines": [{"system": "ex2.com", "seller_id": "9", "paid_domain": "salesco.com", "manager_domain": "salesco.com",
+                   "evidence": ["news-b.com -MANAGED_BY-> salesco.com"]},
+                  {"system": "ex2.com", "seller_id": "10", "paid_domain": "other-reseller.com",
+                   "evidence": ["ex2.com|10 -PAID_TO-> other-reseller.com"]}],
+    }
+    (rep,) = Anonymiser().apply(report)
+    dump = json.dumps(rep)
+    assert "salesco.com" in dump and rep["lines"][0]["manager_domain"] == "salesco.com"
+    assert "other-reseller" not in dump and "ex2.com" not in dump

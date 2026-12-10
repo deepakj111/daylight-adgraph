@@ -39,3 +39,14 @@ def test_cnn_schain_and_trails(db):
     r = resale_chain(db, site="cnn.com", max_depth=2, limit=3)
     assert r["paid_intermediaries"] == 123
     assert r["paid_intermediaries_with_closed_trail"] == 31
+
+
+def test_explain_lists_each_line_once_and_anonymises_manager_sites(db):
+    from daylight.anonymise import Anonymiser
+    # futbin.com repeats MANAGERDOMAIN once per country; each DIRECT line must still appear once.
+    e = explain_domain(db, site="futbin.com", limit=1000, include_clean=True)
+    assert e["direct_total"] == 125 and len(e["lines"]) == 125 == sum(e["counts"].values())
+    # cnn.com declares a manager; anonymising its report must not crash and must keep the site's own name.
+    c = explain_domain(db, site="cnn.com", limit=50)
+    (anon,) = Anonymiser().apply(c)
+    assert anon["site"] == "cnn.com" and "pubmatic" not in str(anon)

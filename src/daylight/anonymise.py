@@ -103,7 +103,9 @@ class Anonymiser:
 
     def apply(self, *reports: dict[str, Any]) -> list[dict[str, Any]]:
         for r in reports:
-            self.keep_site(r.get("site", ""), *(r.get("owners") or []), *(r.get("managers") or []))
+            # explain_domain returns managers as {"domain", "country"} dicts; other reports may use plain names.
+            managers = [m.get("domain", "") if isinstance(m, dict) else m for m in (r.get("managers") or [])]
+            self.keep_site(r.get("site", ""), *(r.get("owners") or []), *managers)
         for r in reports:
             self._collect(r)
         # Free-text replacement (evidence strings, notes, path node lists): seller IDs after "|" or "account ",
